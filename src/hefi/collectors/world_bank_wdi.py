@@ -180,6 +180,24 @@ class WorldBankWDICollector(BaseCollector):
                 stats={"indicator": code},
             )
 
+    def fetch_countries(self) -> list[dict[str, Any]]:
+        """Paginate World Bank country/economy list."""
+
+        def extract(payload: Any, page: int) -> tuple[list[Any], int | None]:
+            if not isinstance(payload, list) or len(payload) < 2:
+                return [], 0
+            meta, rows = payload[0], payload[1] or []
+            return list(rows or []), int(meta.get("pages") or 1)
+
+        return list(
+            self.http.paginate(
+                f"{self.base_url}/country",
+                params={"format": "json", "per_page": 300},
+                extract_page=extract,
+                cache_key_prefix="country:all",
+            )
+        )
+
     def collect(self, **kwargs: Any) -> CollectorResult:
         mode = kwargs.get("mode", "smoke")
         if mode == "smoke":
@@ -192,12 +210,19 @@ class WorldBankWDICollector(BaseCollector):
                 )
             ckpt = self.checkpoint("api_selected")
             total_obs = 0
-            for code in ckpt.pending(codes):
+            per_code: dict[str, Any] = {}
+            for code in codes:
+                if ckpt.is_done(code):
+                    per_code[code] = {"status": "skipped_checkpoint"}
+                    continue
                 try:
                     rows = self.fetch_indicator(code)
-                    url = f"{self.base_url}/country/all/indicator/{code}"
+                    url = (
+                        f"{self.base_url}/country/all/indicator/{code}"
+                        f"?date={self.settings.year_start}:{self.settings.year_end}&format=json"
+                    )
                     obs = self.rows_from_api(code, rows, url=url)
-                    self.writer.write(
+                    paths = self.writer.write(
                         self.source_id,
                         code.replace(".", "_"),
                         obs,
@@ -208,15 +233,45 @@ class WorldBankWDICollector(BaseCollector):
                             year=f"{self.settings.year_start}-{self.settings.year_end}",
                         ),
                     )
-                    ckpt.mark_done(code, {"observations": len(obs)})
+                    # Keep a compact raw JSON sample (not full dump) for audit.
+                    import json
+
+                    sample_path = self.raw_dir / f"{code.replace('.', '_')}_sample.json"
+                    sample_path.write_text(
+                        json.dumps(rows[:100], ensure_ascii=False, indent=2),
+                        encoding="utf-8",
+                    )
+                    ckpt.mark_done(
+                        code,
+                        {
+                            "observations": len(obs),
+                            "api_rows": len(rows),
+                            "parquet": str(paths.get("parquet", "")),
+                        },
+                    )
                     total_obs += len(obs)
+                    per_code[code] = {
+                        "status": "ok",
+                        "observations": len(obs),
+                        "api_rows": len(rows),
+                    }
                 except Exception as exc:  # noqa: BLE001
                     ckpt.mark_failed(code, str(exc))
+                    per_code[code] = {"status": "error", "error": str(exc)}
+            failed = [c for c, s in per_code.items() if s.get("status") == "error"]
             return CollectorResult(
                 source_id=self.source_id,
-                ok=True,
-                message=f"WDI API collect finished ({total_obs} obs across pending codes)",
-                stats={"total_observations": total_obs, "requested": len(codes)},
+                ok=len(failed) == 0,
+                message=(
+                    f"WDI API collect finished ({total_obs} obs; "
+                    f"{len(codes) - len(failed)}/{len(codes)} ok)"
+                ),
+                stats={
+                    "total_observations": total_obs,
+                    "requested": len(codes),
+                    "failed": failed,
+                    "per_code": per_code,
+                },
             )
         if mode == "bulk":
             return CollectorResult(

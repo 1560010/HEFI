@@ -94,8 +94,9 @@ class OECDCollector(BaseCollector):
             cache_suffix=".csv",
             use_cache=True,
         )
-        safe = dataflow.replace("@", "_").replace(".", "_")
-        raw_path = self.raw_dir / f"{safe}_{key.replace('.', '-')}.csv"
+        safe_flow = dataflow.replace("@", "_").replace(".", "_")
+        safe_key = key.replace(".", "-").replace("/", "-").strip("-") or "all"
+        raw_path = self.raw_dir / f"{safe_flow}_{safe_key}.csv"
         raw_path.write_text(text, encoding="utf-8")
         return text, url
 
@@ -210,11 +211,82 @@ class OECDCollector(BaseCollector):
                 )
             except Exception as exc:  # noqa: BLE001
                 return CollectorResult(self.source_id, False, str(exc))
+        if mode == "selected":
+            queries = list(kwargs.get("queries") or [])
+            if not queries:
+                return CollectorResult(
+                    self.source_id, False, "No OECD queries provided for selected mode"
+                )
+            ckpt = self.checkpoint("selected_queries")
+            total_obs = 0
+            results: list[dict[str, Any]] = []
+            for q in queries:
+                item_id = (
+                    f"{q.get('agency')}|{q.get('dataflow')}|{q.get('version', '1.0')}|"
+                    f"{q.get('key')}|{q.get('start_period')}|{q.get('end_period')}"
+                )
+                if ckpt.is_done(item_id):
+                    results.append({"id": item_id, "status": "skipped_checkpoint"})
+                    continue
+                try:
+                    text, url = self.fetch_data_csv(
+                        q["agency"],
+                        q["dataflow"],
+                        q["key"],
+                        version=str(q.get("version", "1.0")),
+                        start_period=q.get("start_period"),
+                        end_period=q.get("end_period"),
+                    )
+                    indicator_code = str(q["dataflow"])
+                    observations = self.csv_to_observations(
+                        text, indicator_code=indicator_code, url=url
+                    )
+                    dataset = (
+                        indicator_code.replace("@", "_").replace(".", "_")
+                        + "_"
+                        + str(q.get("label") or q.get("key") or "query").replace(".", "-")
+                    )
+                    self.writer.write(
+                        self.source_id,
+                        dataset[:120],
+                        observations,
+                        provenance=Provenance(
+                            source=self.source_id,
+                            indicator_code=indicator_code,
+                            url=url,
+                            year=f"{q.get('start_period')}-{q.get('end_period')}",
+                        ),
+                    )
+                    ckpt.mark_done(item_id, {"observations": len(observations)})
+                    total_obs += len(observations)
+                    results.append(
+                        {
+                            "id": item_id,
+                            "status": "ok",
+                            "observations": len(observations),
+                            "url": url,
+                        }
+                    )
+                except Exception as exc:  # noqa: BLE001
+                    ckpt.mark_failed(item_id, str(exc))
+                    results.append({"id": item_id, "status": "error", "error": str(exc)})
+            ok = any(r.get("status") == "ok" for r in results) or all(
+                r.get("status") == "skipped_checkpoint" for r in results
+            )
+            return CollectorResult(
+                source_id=self.source_id,
+                ok=ok,
+                message=(
+                    f"OECD selected collect finished ({total_obs} new obs; "
+                    f"{len(results)} queries). Respect 60 data downloads/hour."
+                ),
+                stats={"total_observations": total_obs, "results": results},
+            )
         return CollectorResult(
             source_id=self.source_id,
             ok=False,
             message=(
-                "Full OECD harvest deferred to P0 worker. Max 60 data downloads/hour; "
-                "cache every response; prefer contentconstraint ValidFrom before re-download."
+                "Unknown OECD mode. Use smoke|list_dataflows|selected. "
+                "Max 60 data downloads/hour; cache every response."
             ),
         )

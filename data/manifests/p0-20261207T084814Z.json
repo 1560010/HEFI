@@ -1,0 +1,75 @@
+{
+  "run_id": "p0-20261207T084814Z",
+  "year_window": "2000-2026",
+  "started_at": "2026-12-07T08:48:14+00:00",
+  "sources": {
+    "oecd_de": {
+      "ok": true,
+      "message": "OECD selected collect finished (122030 new obs; 8 queries). Respect 60 data downloads/hour.",
+      "stats": {
+        "total_observations": 122030,
+        "results": [
+          {
+            "id": "OECD.ELS.SAE|DSD_EARNINGS@AV_AN_WAGE|1.0|.WG.USD_PPP.A.Q.MEAN._Z|2000|2026",
+            "status": "ok",
+            "observations": 1003,
+            "url": "https://sdmx.oecd.org/public/rest/data/OECD.ELS.SAE,DSD_EARNINGS@AV_AN_WAGE,1.0/.WG.USD_PPP.A.Q.MEAN._Z?dimensionAtObservation=AllDimensions&format=csvfilewithlabels&startPeriod=2000&endPeriod=2026"
+          },
+          {
+            "id": "OECD.ELS.SAE|DSD_EARNINGS@GENDER_WAGE_GAP|1.1|all|2000|2026",
+            "status": "ok",
+            "observations": 3132,
+            "url": "https://sdmx.oecd.org/public/rest/data/OECD.ELS.SAE,DSD_EARNINGS@GENDER_WAGE_GAP,1.1/all?dimensionAtObservation=AllDimensions&format=csvfilewithlabels&startPeriod=2000&endPeriod=2026"
+          },
+          {
+            "id": "OECD.ELS.SAE|DSD_EARNINGS@DEC_I|1.0|all|2000|2026",
+            "status": "ok",
+            "observations": 7704,
+            "url": "https://sdmx.oecd.org/public/rest/data/OECD.ELS.SAE,DSD_EARNINGS@DEC_I,1.0/all?dimensionAtObservation=AllDimensions&format=csvfilewithlabels&startPeriod=2000&endPeriod=2026"
+          },
+          {
+            "id": "OECD.ELS.SAE|DSD_EARNINGS@MIN2AVE|1.0|all|2000|2026",
+            "status": "ok",
+            "observations": 1559,
+            "url": "https://sdmx.oecd.org/public/rest/data/OECD.ELS.SAE,DSD_EARNINGS@MIN2AVE,1.0/all?dimensionAtObservation=AllDimensions&format=csvfilewithlabels&startPeriod=2000&endPeriod=2026"
+          },
+          {
+            "id": "OECD.ELS.SAE|DSD_EARNINGS@RMW|1.0|all|2000|2026",
+            "status": "ok",
+            "observations": 3684,
+            "url": "https://sdmx.oecd.org/public/rest/data/OECD.ELS.SAE,DSD_EARNINGS@RMW,1.0/all?dimensionAtObservation=AllDimensions&format=csvfilewithlabels&startPeriod=2000&endPeriod=2026"
+          },
+          {
+            "id": "OECD.SDD.NAD|DSD_NAAG@DF_NAAG_V|1.0|all|2000|2026",
+            "status": "ok",
+            "observations": 19310,
+            "url": "https://sdmx.oecd.org/public/rest/data/OECD.SDD.NAD,DSD_NAAG@DF_NAAG_V,1.0/all?dimensionAtObservation=AllDimensions&format=csvfilewithlabels&startPeriod=2000&endPeriod=2026"
+          },
+          {
+            "id": "OECD.ECO.MPD|DSD_AN_HOUSE_PRICES@DF_HOUSE_PRICES|1.0|all|2000|2026",
+            "status": "ok",
+            "observations": 35603,
+            "url": "https://sdmx.oecd.org/public/rest/data/OECD.ECO.MPD,DSD_AN_HOUSE_PRICES@DF_HOUSE_PRICES,1.0/all?dimensionAtObservation=AllDimensions&format=csvfilewithlabels&startPeriod=2000&endPeriod=2026"
+          },
+          {
+            "id": "OECD.SDD.NAD|DSD_EGDNA_INC_HHT@DF_INC_HHT|1.0|all|2000|2026",
+            "status": "ok",
+            "observations": 50035,
+            "url": "https://sdmx.oecd.org/public/rest/data/OECD.SDD.NAD,DSD_EGDNA_INC_HHT@DF_INC_HHT,1.0/all?dimensionAtObservation=AllDimensions&format=csvfilewithlabels&startPeriod=2000&endPeriod=2026"
+          }
+        ]
+      }
+    }
+  },
+  "coverage_rows": 56,
+  "finished_at": "2026-12-07T08:57:30+00:00",
+  "data_layout": {
+    "raw": "/workspace/data/raw",
+    "cache": "/workspace/data/cache",
+    "parquet": "/workspace/data/parquet",
+    "staged_csv": "/workspace/data/staged",
+    "duckdb": "/workspace/data/duckdb/hefi.duckdb",
+    "deliverables": "/workspace/data/deliverables",
+    "note": "Large raw/cache/parquet/duckdb paths are gitignored; commit metadata only."
+  }
+}

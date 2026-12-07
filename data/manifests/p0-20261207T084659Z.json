@@ -1,0 +1,115 @@
+{
+  "run_id": "p0-20261207T084659Z",
+  "year_window": "2000-2026",
+  "started_at": "2026-12-07T08:46:59+00:00",
+  "sources": {
+    "ilostat": {
+      "ok": true,
+      "message": "ILOSTAT selected bulk finished (1363467 obs; 17/17 ok; toc_rows=1971)",
+      "stats": {
+        "written": 1363467,
+        "requested": 17,
+        "failed": [],
+        "per_id": {
+          "EAR_EHRA_SEX_NB_A": {
+            "status": "ok",
+            "observations": 2727,
+            "raw_bytes": 22731
+          },
+          "EAR_EHRM_SEX_NB_A": {
+            "status": "ok",
+            "observations": 2718,
+            "raw_bytes": 20235
+          },
+          "EAR_EMTA_SEX_NB_A": {
+            "status": "ok",
+            "observations": 5100,
+            "raw_bytes": 49017
+          },
+          "EAR_EMTM_SEX_NB_A": {
+            "status": "ok",
+            "observations": 4987,
+            "raw_bytes": 36170
+          },
+          "SDG_0851_SEX_OCU_NB_A": {
+            "status": "ok",
+            "observations": 46399,
+            "raw_bytes": 306556
+          },
+          "EAR_INEE_NOC_NB_A": {
+            "status": "ok",
+            "observations": 3643,
+            "raw_bytes": 21550
+          },
+          "CPI_XCPI_COI_RT_A": {
+            "status": "ok",
+            "observations": 41752,
+            "raw_bytes": 292562
+          },
+          "UNE_DEAP_SEX_AGE_RT_A": {
+            "status": "ok",
+            "observations": 237344,
+            "raw_bytes": 1923584
+          },
+          "EMP_2WAP_SEX_AGE_RT_A": {
+            "status": "ok",
+            "observations": 65196,
+            "raw_bytes": 609688
+          },
+          "SDG_0111_SEX_AGE_RT_A": {
+            "status": "ok",
+            "observations": 43545,
+            "raw_bytes": 256518
+          },
+          "SDG_0131_SEX_SOC_RT_A": {
+            "status": "ok",
+            "observations": 36286,
+            "raw_bytes": 184757
+          },
+          "HOW_TEMP_SEX_NB_A": {
+            "status": "ok",
+            "observations": 11496,
+            "raw_bytes": 73145
+          },
+          "HOW_2TOT_SEX_NB_A": {
+            "status": "ok",
+            "observations": 18159,
+            "raw_bytes": 163757
+          },
+          "EMP_TEMP_SEX_HOW_NB_A": {
+            "status": "ok",
+            "observations": 53350,
+            "raw_bytes": 502567
+          },
+          "EAR_XTLP_SEX_RT_A": {
+            "status": "ok",
+            "observations": 4399,
+            "raw_bytes": 33218
+          },
+          "EMP_2EMP_SEX_ECO_NB_A": {
+            "status": "ok",
+            "observations": 738888,
+            "raw_bytes": 7075281
+          },
+          "SDG_0852_SEX_AGE_RT_A": {
+            "status": "ok",
+            "observations": 47478,
+            "raw_bytes": 324619
+          }
+        },
+        "toc_rows": 1971
+      }
+    }
+  },
+  "coverage_rows": 48,
+  "finished_at": "2026-12-07T08:47:48+00:00",
+  "data_layout": {
+    "raw": "/workspace/data/raw",
+    "cache": "/workspace/data/cache",
+    "parquet": "/workspace/data/parquet",
+    "staged_csv": "/workspace/data/staged",
+    "duckdb": "/workspace/data/duckdb/hefi.duckdb",
+    "deliverables": "/workspace/data/deliverables",
+    "note": "Large raw/cache/parquet/duckdb paths are gitignored; commit metadata only."
+  }
+}

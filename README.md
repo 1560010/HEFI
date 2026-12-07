@@ -1,1 +1,142 @@
-# HEFI
+# HEFI — Household Economic Freedom Index
+
+Phase 1 focus: **public data collection, metadata, and coverage analysis only**.
+
+- No website
+- No unverified composite index calculation
+- No AI-generated or imputed official statistics
+- Free public sources only (no paid commercial APIs)
+
+Repository: https://github.com/1560010/HEFI
+
+## Layout
+
+```text
+config/default.yaml          # paths, years 2000–latest, rate limits, smoke codes
+src/hefi/
+  config.py                  # YAML + env loader
+  cli.py                     # `python -m hefi …`
+  utils/                     # HTTP, cache, checkpoint, rate limit, DuckDB/Parquet/CSV
+  collectors/                # one module per data source
+  deliverables/schemas.py    # skeleton tables
+data/
+  raw/<source>/              # untouched downloads (gitignored)
+  cache/<source>/            # content-addressed HTTP cache (gitignored)
+  staged/<source>/           # human-check CSV extracts (gitignored)
+  parquet/<source>/          # standardized parquet (gitignored)
+  duckdb/hefi.duckdb         # local analytics DB (gitignored)
+  deliverables/*.csv         # Phase 1 table skeletons / copies
+scripts/smoke_download.py
+```
+
+## Setup
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+# or: pip install -e .
+
+cp .env.example .env   # optional; P0 needs no secrets
+python -m hefi init-deliverables
+```
+
+### Environment variables
+
+See [`.env.example`](.env.example). Important knobs:
+
+| Variable | Purpose |
+|----------|---------|
+| `HEFI_DATA_DIR` | Override data root |
+| `HEFI_YEAR_START` / `HEFI_YEAR_END` | Analysis window (default 2000–current UTC year) |
+| `HEFI_WB_RPS` / `HEFI_ILO_RPS` / `HEFI_OECD_RPS` | Per-source rate limits |
+| `HEFI_HTTP_TIMEOUT_SECONDS` / `HEFI_HTTP_MAX_RETRIES` | HTTP behaviour |
+
+**P0 API keys required: none.** Optional later: `FAOSTAT_BEARER_TOKEN` only if using authenticated FAO services (bulk path avoids this).
+
+## How to run downloads
+
+List collectors:
+
+```bash
+python -m hefi list-sources
+```
+
+Smoke tests (small live pulls; preferred first step):
+
+```bash
+python -m hefi smoke
+# or one source:
+python -m hefi smoke --source wb_wdi
+python -m hefi smoke --source ilostat
+python -m hefi smoke --source oecd_de
+# wrapper:
+python scripts/smoke_download.py --source wb_wdi
+```
+
+Selective collect modes (still not full P0 bulk):
+
+```bash
+python -m hefi collect --source wb_wdi --mode api --indicator FP.CPI.TOTL
+python -m hefi collect --source ilostat --mode bulk_selected --indicator EMP_2EMP_SEX_ECO_NB_A
+python -m hefi collect --source oecd_de --mode list_dataflows
+```
+
+Full WDI zip / full ILO TOC harvest / OECD multi-flow harvest are intentionally deferred to the P0 download worker (see Next steps).
+
+## Data sources (P0)
+
+| ID | Source | Access | Notes |
+|----|--------|--------|-------|
+| `wb_wdi` | World Bank WDI | `api.worldbank.org/v2` + bulk `WDI_CSV.zip` | `source=2`; no key |
+| `ilostat` | ILOSTAT | Prefer `rplumber.ilo.org` bulk `csv.gz` + TOC | SDMX **data** may 403 |
+| `oecd_de` | OECD Data Explorer | `sdmx.oecd.org/public/rest` | **60 data downloads/hour** — cache heavily |
+
+Survey inventory lives in the project store (`docs/data_sources.csv`). A starter copy can be placed under `data/deliverables/`.
+
+## Output conventions
+
+Standardized observation columns include provenance:
+
+`source`, `indicator_code`, `unit`, `definition`, `year`, `download_time`, `url`
+
+plus `geo_code`, `geo_name`, `value`, `freq`, `obs_status`, `notes`.
+
+Writers emit:
+
+1. Parquet under `data/parquet/<source>/`
+2. CSV under `data/staged/<source>/` (manual inspection)
+3. DuckDB table `<source>__<dataset>` in `data/duckdb/hefi.duckdb`
+
+Raw bytes stay under `data/raw/<source>/` and are never mixed across sources.
+
+## Deliverable table skeletons
+
+```bash
+python -m hefi init-deliverables
+```
+
+Creates header-only CSVs when missing:
+
+- `data_sources.csv`
+- `indicator_dictionary.csv`
+- `geography.csv`
+- `data_coverage.csv`
+- `data_quality_issues.csv`
+- `download_log.csv`
+
+## Quality red lines
+
+Distinguish household totals vs per capita, mean vs median, nominal vs real, pre- vs post-tax, income vs consumption, flow vs stock, survey vs national accounts, observed vs estimated, country vs region. Do not substitute GDP for disposable income, consumption for necessary living costs, or debt stock for debt service. Do not fill missing with zeros or LLM-invented values.
+
+## Next steps (P0 worker)
+
+1. Copy/finalize `data_sources.csv` and indicator candidates from the survey into `data/deliverables/`.
+2. Run selective WDI API pulls for HEFI candidate codes; optionally schedule one bulk `WDI_CSV.zip` refresh.
+3. Download ILO annual `*_A` bulk files from the TOC (earnings, hours, employment, social protection).
+4. OECD: queue dataflows carefully under the 60/hour cap; always hit cache / ValidFrom first.
+5. Populate `download_log.csv`, coverage, and quality issue tables — then stop for the availability report.
+
+## License / attribution
+
+Respect each source’s terms (World Bank CC BY 4.0 summary, ILO CC BY 4.0 for recent databases, OECD terms, etc.). Keep `url` + `download_time` on every observation for provenance.

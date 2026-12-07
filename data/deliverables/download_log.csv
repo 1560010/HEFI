@@ -1,0 +1,4 @@
+run_id,source_id,started_at,finished_at,status,bytes_downloaded,n_records,url,cache_hit,error,notes
+smoke-2026-12-07-wb_wdi,wb_wdi,2026-12-07T08:39:29Z,2026-12-07T08:39:36Z,ok,,344,https://api.worldbank.org/v2/country/all/indicator/FP.CPI.TOTL?date=2024:2026&format=json,false,,scaffold smoke; FP.CPI.TOTL
+smoke-2026-12-07-oecd_de,oecd_de,2026-12-07T08:39:31Z,2026-12-07T08:39:33Z,ok,,3,"https://sdmx.oecd.org/public/rest/data/OECD.ELS.SAE,DSD_EARNINGS@AV_AN_WAGE,1.0/AUS.WG.USD_PPP.A.Q.MEAN._Z",false,,scaffold smoke; AV_AN_WAGE AUS 2020-2022; counts toward 60/hour
+smoke-2026-12-07-ilostat,ilostat,2026-12-07T08:39:33Z,2026-12-07T08:39:44Z,ok,,5000,https://rplumber.ilo.org/data/indicator?id=EMP_2EMP_SEX_ECO_NB_A&format=csv.gz,false,,scaffold smoke; TOC 1971 rows; wrote first 5000 filtered obs

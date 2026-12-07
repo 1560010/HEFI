@@ -1,0 +1,53 @@
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+dist/
+build/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Data caches and large artifacts (never commit raw downloads)
+data/raw/**
+data/cache/**
+data/staged/**
+data/parquet/**
+data/duckdb/**
+!data/raw/.gitkeep
+!data/cache/.gitkeep
+!data/staged/.gitkeep
+!data/parquet/.gitkeep
+!data/duckdb/.gitkeep
+*.duckdb
+*.duckdb.wal
+*.parquet
+*.feather
+*.arrow
+
+# Large compressed downloads
+*.csv.gz
+*.zip
+!data/deliverables/*.csv
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# Smoke-run local logs (keep templates only)
+logs/
+*.log

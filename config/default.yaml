@@ -1,0 +1,108 @@
+# HEFI Phase 1 default configuration
+# Override via env vars (see .env.example) or --config path.
+
+project:
+  name: HEFI
+  phase: 1
+
+paths:
+  data_dir: data
+  raw_dir: data/raw
+  cache_dir: data/cache
+  staged_dir: data/staged
+  parquet_dir: data/parquet
+  duckdb_path: data/duckdb/hefi.duckdb
+  deliverables_dir: data/deliverables
+  checkpoint_dir: data/cache/checkpoints
+
+years:
+  start: 2000
+  # null = current UTC calendar year
+  end: null
+
+http:
+  timeout_seconds: 60
+  max_retries: 5
+  backoff_base_seconds: 1.5
+  user_agent: "HEFI-collector/0.1 (+https://github.com/1560010/HEFI)"
+
+rate_limits:
+  # requests per second
+  wb_wdi: 2.0
+  ilostat: 1.0
+  # OECD: hard limit 60 data downloads / hour ≈ 0.0167/s
+  oecd_de: 0.015
+  default: 1.0
+
+sources:
+  wb_wdi:
+    priority: P0
+    base_url: https://api.worldbank.org/v2
+    bulk_url: https://databankfiles.worldbank.org/public/ddpext_download/WDI_CSV.zip
+    source_id: 2
+    auth_required: false
+  ilostat:
+    priority: P0
+    base_url: https://sdmx.ilo.org/rest
+    bulk_base_url: https://rplumber.ilo.org
+    toc_url: https://rplumber.ilo.org/metadata/toc/indicator?lang=en&format=.csv
+    # Prefer bulk; SDMX data may return 403
+    prefer_bulk: true
+    auth_required: false
+  oecd_de:
+    priority: P0
+    base_url: https://sdmx.oecd.org/public/rest
+    dataflow_url: https://sdmx.oecd.org/public/rest/dataflow/all
+    max_downloads_per_hour: 60
+    auth_required: false
+  wb_pip:
+    priority: P1
+    base_url: https://api.worldbank.org/pip/v1
+    auth_required: false
+  wid:
+    priority: P1
+    # HTTPS SSL failed in survey environment; HTTP bulk works
+    bulk_base_url: http://data.wid.world/bulk_download
+    auth_required: false
+  eurostat:
+    priority: P1
+    base_url: https://ec.europa.eu/eurostat/api/dissemination
+    auth_required: false
+  bis_stats:
+    priority: P1
+    base_url: https://stats.bis.org/api/v2
+    auth_required: false
+  un_sdg:
+    priority: P1
+    base_url: https://unstats.un.org/SDGAPI/v1
+    auth_required: false
+  china_nbs:
+    priority: P2
+    base_url: https://data.stats.gov.cn/dg/website/publicrelease/web/external
+    auth_required: false
+  china_pboc:
+    priority: P2
+    base_url: https://www.pbc.gov.cn/diaochatongjisi/116219/index.html
+    auth_required: false
+  faostat:
+    priority: P2
+    bulk_base_url: https://bulks-faostat.fao.org/production
+    auth_required: false
+
+# Smoke-test starter codes (not a full HEFI indicator set)
+smoke:
+  wb_wdi_indicators:
+    - FP.CPI.TOTL
+    - SP.POP.TOTL
+    - NY.GDP.PCAP.PP.KD
+  ilostat_indicator_ids:
+    - EMP_2EMP_SEX_ECO_NB_A
+    - HOW_2TOT_SEX_NB_A
+  oecd_queries:
+    - agency: OECD.ELS.SAE
+      dataflow: DSD_EARNINGS@AV_AN_WAGE
+      version: "1.0"
+      # REF_AREA.MEASURE.UNIT_MEASURE.PAY_PERIOD.PRICE_BASE.AGGREGATION_OPERATION.SEX
+      key: AUS.WG.USD_PPP.A.Q.MEAN._Z
+      start_period: "2020"
+      end_period: "2022"

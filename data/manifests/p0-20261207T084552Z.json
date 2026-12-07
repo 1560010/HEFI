@@ -1,0 +1,170 @@
+{
+  "run_id": "p0-20261207T084552Z",
+  "year_window": "2000-2026",
+  "started_at": "2026-12-07T08:45:52+00:00",
+  "sources": {
+    "wb_wdi": {
+      "ok": true,
+      "message": "WDI API collect finished (122453 obs; 28/28 ok)",
+      "stats": {
+        "total_observations": 122453,
+        "requested": 28,
+        "failed": [],
+        "per_code": {
+          "FP.CPI.TOTL": {
+            "status": "ok",
+            "observations": 4721,
+            "api_rows": 6916
+          },
+          "FP.CPI.TOTL.ZG": {
+            "status": "ok",
+            "observations": 5944,
+            "api_rows": 6916
+          },
+          "PA.NUS.PPP": {
+            "status": "ok",
+            "observations": 5153,
+            "api_rows": 6916
+          },
+          "SL.GDP.PCAP.EM.KD": {
+            "status": "ok",
+            "observations": 5814,
+            "api_rows": 6916
+          },
+          "NE.CON.PRVT.PC.KD": {
+            "status": "ok",
+            "observations": 5160,
+            "api_rows": 6916
+          },
+          "NY.ADJ.NNTY.PC.KD": {
+            "status": "ok",
+            "observations": 3799,
+            "api_rows": 6916
+          },
+          "NY.ADJ.NNTY.PC.CD": {
+            "status": "ok",
+            "observations": 4899,
+            "api_rows": 6916
+          },
+          "NY.GNS.ICTR.ZS": {
+            "status": "ok",
+            "observations": 4905,
+            "api_rows": 6916
+          },
+          "GC.TAX.TOTL.GD.ZS": {
+            "status": "ok",
+            "observations": 3715,
+            "api_rows": 6916
+          },
+          "SH.XPD.CHEX.PC.CD": {
+            "status": "ok",
+            "observations": 5713,
+            "api_rows": 6916
+          },
+          "SL.UEM.TOTL.ZS": {
+            "status": "ok",
+            "observations": 6096,
+            "api_rows": 6916
+          },
+          "SL.EMP.TOTL.SP.ZS": {
+            "status": "ok",
+            "observations": 6096,
+            "api_rows": 6916
+          },
+          "SL.EMP.VULN.ZS": {
+            "status": "ok",
+            "observations": 6096,
+            "api_rows": 6916
+          },
+          "SL.TLF.CACT.ZS": {
+            "status": "ok",
+            "observations": 6096,
+            "api_rows": 6916
+          },
+          "SL.EMP.WORK.ZS": {
+            "status": "ok",
+            "observations": 6096,
+            "api_rows": 6916
+          },
+          "BX.TRF.PWKR.DT.GD.ZS": {
+            "status": "ok",
+            "observations": 5624,
+            "api_rows": 6916
+          },
+          "SL.TLF.PART.ZS": {
+            "status": "ok",
+            "observations": 2438,
+            "api_rows": 6916
+          },
+          "SI.POV.GINI": {
+            "status": "ok",
+            "observations": 1866,
+            "api_rows": 6916
+          },
+          "SI.POV.DDAY": {
+            "status": "ok",
+            "observations": 2220,
+            "api_rows": 6916
+          },
+          "SI.POV.LMIC": {
+            "status": "ok",
+            "observations": 2220,
+            "api_rows": 6916
+          },
+          "SI.POV.UMIC": {
+            "status": "ok",
+            "observations": 2220,
+            "api_rows": 6916
+          },
+          "SI.DST.FRST.20": {
+            "status": "ok",
+            "observations": 1866,
+            "api_rows": 6916
+          },
+          "SI.DST.10TH.10": {
+            "status": "ok",
+            "observations": 1866,
+            "api_rows": 6916
+          },
+          "SI.DST.05TH.20": {
+            "status": "ok",
+            "observations": 1866,
+            "api_rows": 6916
+          },
+          "SI.SPR.PCAP.ZG": {
+            "status": "ok",
+            "observations": 123,
+            "api_rows": 6916
+          },
+          "NY.GDP.PCAP.KD.ZG": {
+            "status": "ok",
+            "observations": 6602,
+            "api_rows": 6916
+          },
+          "NY.GDP.PCAP.PP.KD": {
+            "status": "ok",
+            "observations": 6349,
+            "api_rows": 6916
+          },
+          "SP.POP.TOTL": {
+            "status": "ok",
+            "observations": 6890,
+            "api_rows": 6916
+          }
+        }
+      },
+      "n_countries": 296
+    }
+  },
+  "coverage_rows": 31,
+  "finished_at": "2026-12-07T08:46:36+00:00",
+  "data_layout": {
+    "raw": "/workspace/data/raw",
+    "cache": "/workspace/data/cache",
+    "parquet": "/workspace/data/parquet",
+    "staged_csv": "/workspace/data/staged",
+    "duckdb": "/workspace/data/duckdb/hefi.duckdb",
+    "deliverables": "/workspace/data/deliverables",
+    "note": "Large raw/cache/parquet/duckdb paths are gitignored; commit metadata only."
+  }
+}

@@ -74,7 +74,7 @@ python -m hefi smoke --source oecd_de
 python scripts/smoke_download.py --source wb_wdi
 ```
 
-Selective collect modes (still not full P0 bulk):
+Selective collect modes:
 
 ```bash
 python -m hefi collect --source wb_wdi --mode api --indicator FP.CPI.TOTL
@@ -82,7 +82,24 @@ python -m hefi collect --source ilostat --mode bulk_selected --indicator EMP_2EM
 python -m hefi collect --source oecd_de --mode list_dataflows
 ```
 
-Full WDI zip / full ILO TOC harvest / OECD multi-flow harvest are intentionally deferred to the P0 download worker (see Next steps).
+### P0 HEFI-candidate download
+
+Uses survey `indicator_candidates.csv` + `config/p0_oecd_queries.yaml`:
+
+```bash
+PYTHONPATH=src python scripts/run_p0_download.py
+# or one source:
+PYTHONPATH=src python scripts/run_p0_download.py --only wb_wdi
+PYTHONPATH=src python scripts/run_p0_download.py --only ilostat
+PYTHONPATH=src python scripts/run_p0_download.py --only oecd_de
+```
+
+Large raw/cache/parquet/DuckDB files stay gitignored under `data/`. Commit-friendly outputs:
+
+- `data/deliverables/*.csv` (logs, dictionary, geography, coverage)
+- `data/manifests/p0_latest.json`
+
+OECD: hard limit **60 data downloads/hour** — responses are cached; prefer the prioritized query list.
 
 ## Data sources (P0)
 
@@ -129,13 +146,16 @@ Creates header-only CSVs when missing:
 
 Distinguish household totals vs per capita, mean vs median, nominal vs real, pre- vs post-tax, income vs consumption, flow vs stock, survey vs national accounts, observed vs estimated, country vs region. Do not substitute GDP for disposable income, consumption for necessary living costs, or debt stock for debt service. Do not fill missing with zeros or LLM-invented values.
 
-## Next steps (P0 worker)
+## P0 status
 
-1. Copy/finalize `data_sources.csv` and indicator candidates from the survey into `data/deliverables/`.
-2. Run selective WDI API pulls for HEFI candidate codes; optionally schedule one bulk `WDI_CSV.zip` refresh.
-3. Download ILO annual `*_A` bulk files from the TOC (earnings, hours, employment, social protection).
-4. OECD: queue dataflows carefully under the 60/hour cap; always hit cache / ValidFrom first.
-5. Populate `download_log.csv`, coverage, and quality issue tables — then stop for the availability report.
+Selective P0 downloads for HEFI candidates are implemented via `scripts/run_p0_download.py`. See [`docs/p0-data-collection.md`](docs/p0-data-collection.md) for coverage, OECD flow list, and the large-file gitignore strategy.
+
+## Next steps (after P0)
+
+1. Expand OECD flows only as needed (stay under 60 data downloads/hour; use cache).
+2. Optional one-shot `WDI_CSV.zip` full refresh if selective API gaps appear.
+3. Populate remaining quality notes; produce `data_availability_report.md`.
+4. Stop for Phase 1 — no website / no composite index yet.
 
 ## License / attribution
 

@@ -189,13 +189,27 @@ class ILOSTATCollector(BaseCollector):
                 return CollectorResult(self.source_id, False, "No ILOSTAT indicator ids provided")
             ckpt = self.checkpoint("bulk_selected")
             written = 0
-            for indicator_id in ckpt.pending(ids):
+            per_id: dict[str, Any] = {}
+            # Refresh TOC once for provenance / dictionary work.
+            try:
+                toc = self.fetch_toc()
+                toc_rows = int(len(toc))
+            except Exception as exc:  # noqa: BLE001
+                toc = None
+                toc_rows = 0
+                self.logger.warning("ILO TOC fetch failed: %s", exc)
+            for indicator_id in ids:
+                if ckpt.is_done(indicator_id):
+                    per_id[indicator_id] = {"status": "skipped_checkpoint"}
+                    continue
                 try:
                     path = self.fetch_indicator_bulk(indicator_id)
                     frame = self._read_bulk_file(path)
                     url = f"{self.bulk_base}/data/indicator?id={indicator_id}&format=csv.gz"
-                    obs = self.frame_to_observations(frame, indicator_id=indicator_id, url=url)
-                    self.writer.write(
+                    obs = self.frame_to_observations(
+                        frame, indicator_id=indicator_id, url=url
+                    )
+                    paths = self.writer.write(
                         self.source_id,
                         indicator_id,
                         obs,
@@ -203,17 +217,41 @@ class ILOSTATCollector(BaseCollector):
                             source=self.source_id,
                             indicator_code=indicator_id,
                             url=url,
+                            year=f"{self.settings.year_start}-{self.settings.year_end}",
                         ),
                     )
-                    ckpt.mark_done(indicator_id, {"rows": len(obs)})
+                    ckpt.mark_done(
+                        indicator_id,
+                        {
+                            "rows": len(obs),
+                            "raw_bytes": path.stat().st_size,
+                            "parquet": str(paths.get("parquet", "")),
+                        },
+                    )
                     written += len(obs)
+                    per_id[indicator_id] = {
+                        "status": "ok",
+                        "observations": len(obs),
+                        "raw_bytes": path.stat().st_size,
+                    }
                 except Exception as exc:  # noqa: BLE001
                     ckpt.mark_failed(indicator_id, str(exc))
+                    per_id[indicator_id] = {"status": "error", "error": str(exc)}
+            failed = [i for i, s in per_id.items() if s.get("status") == "error"]
             return CollectorResult(
                 source_id=self.source_id,
-                ok=True,
-                message=f"ILOSTAT selected bulk finished ({written} obs)",
-                stats={"written": written, "requested": len(ids)},
+                ok=len(failed) == 0,
+                message=(
+                    f"ILOSTAT selected bulk finished ({written} obs; "
+                    f"{len(ids) - len(failed)}/{len(ids)} ok; toc_rows={toc_rows})"
+                ),
+                stats={
+                    "written": written,
+                    "requested": len(ids),
+                    "failed": failed,
+                    "per_id": per_id,
+                    "toc_rows": toc_rows,
+                },
             )
         return CollectorResult(
             source_id=self.source_id,

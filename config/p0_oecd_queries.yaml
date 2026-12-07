@@ -1,0 +1,65 @@
+# Prioritized OECD Data Explorer queries for HEFI Phase 1 P0.
+# Keep count low: hard limit 60 data downloads / hour. Cache hits do not count
+# as new downloads once cached locally by the collector.
+#
+# Prefer broad keys (wildcards / all) so one request covers many economies.
+
+year_start: "2000"
+
+queries:
+  - label: avg_annual_wages_usd_ppp_const
+    agency: OECD.ELS.SAE
+    dataflow: DSD_EARNINGS@AV_AN_WAGE
+    version: "1.0"
+    # REF_AREA.MEASURE.UNIT_MEASURE.PAY_PERIOD.PRICE_BASE.AGGREGATION_OPERATION.SEX
+    key: .WG.USD_PPP.A.Q.MEAN._Z
+    hefi_theme: labor_purchasing_power
+
+  - label: gender_wage_gap
+    agency: OECD.ELS.SAE
+    dataflow: DSD_EARNINGS@GENDER_WAGE_GAP
+    version: "1.1"
+    key: all
+    hefi_theme: shared_growth
+
+  - label: earnings_decile_ratios
+    agency: OECD.ELS.SAE
+    dataflow: DSD_EARNINGS@DEC_I
+    version: "1.0"
+    key: all
+    hefi_theme: shared_growth
+
+  - label: min_to_average_wages
+    agency: OECD.ELS.SAE
+    dataflow: DSD_EARNINGS@MIN2AVE
+    version: "1.0"
+    key: all
+    hefi_theme: labor_purchasing_power
+
+  - label: real_minimum_wages
+    agency: OECD.ELS.SAE
+    dataflow: DSD_EARNINGS@RMW
+    version: "1.0"
+    key: all
+    hefi_theme: labor_purchasing_power
+
+  - label: naag_households_chapter
+    agency: OECD.SDD.NAD
+    dataflow: DSD_NAAG@DF_NAAG_V
+    version: "1.0"
+    key: all
+    hefi_theme: economic_surplus
+
+  - label: house_prices_analytical
+    agency: OECD.ECO.MPD
+    dataflow: DSD_AN_HOUSE_PRICES@DF_HOUSE_PRICES
+    version: "1.0"
+    key: all
+    hefi_theme: economic_resilience
+
+  - label: hh_income_by_hh_type
+    agency: OECD.SDD.NAD
+    dataflow: DSD_EGDNA_INC_HHT@DF_INC_HHT
+    version: "1.0"
+    key: all
+    hefi_theme: shared_growth

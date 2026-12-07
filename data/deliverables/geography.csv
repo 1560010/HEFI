@@ -1,1 +1,297 @@
 geo_code,geo_name,iso2,iso3,region,income_group,source_id,source_geo_code,notes
+ABW,Aruba,AW,ABW,Latin America & Caribbean ,High income,wb_wdi,ABW,Oranjestad
+AFE,Africa Eastern and Southern,ZH,AFE,Aggregates,Aggregates,wb_wdi,AFE,
+AFG,Afghanistan,AF,AFG,"Middle East, North Africa, Afghanistan & Pakistan",Low income,wb_wdi,AFG,Kabul
+AFR,Africa,A9,AFR,Aggregates,Aggregates,wb_wdi,AFR,
+AFW,Africa Western and Central,ZI,AFW,Aggregates,Aggregates,wb_wdi,AFW,
+AGO,Angola,AO,AGO,Sub-Saharan Africa ,Lower middle income,wb_wdi,AGO,Luanda
+ALB,Albania,AL,ALB,Europe & Central Asia,Upper middle income,wb_wdi,ALB,Tirane
+AND,Andorra,AD,AND,Europe & Central Asia,High income,wb_wdi,AND,Andorra la Vella
+ARB,Arab World,1A,ARB,Aggregates,Aggregates,wb_wdi,ARB,
+ARE,United Arab Emirates,AE,ARE,"Middle East, North Africa, Afghanistan & Pakistan",High income,wb_wdi,ARE,Abu Dhabi
+ARG,Argentina,AR,ARG,Latin America & Caribbean ,Upper middle income,wb_wdi,ARG,Buenos Aires
+ARM,Armenia,AM,ARM,Europe & Central Asia,Upper middle income,wb_wdi,ARM,Yerevan
+ASM,American Samoa,AS,ASM,East Asia & Pacific,High income,wb_wdi,ASM,Pago Pago
+ATG,Antigua and Barbuda,AG,ATG,Latin America & Caribbean ,High income,wb_wdi,ATG,Saint John's
+AUS,Australia,AU,AUS,East Asia & Pacific,High income,wb_wdi,AUS,Canberra
+AUT,Austria,AT,AUT,Europe & Central Asia,High income,wb_wdi,AUT,Vienna
+AZE,Azerbaijan,AZ,AZE,Europe & Central Asia,Upper middle income,wb_wdi,AZE,Baku
+BDI,Burundi,BI,BDI,Sub-Saharan Africa ,Low income,wb_wdi,BDI,Bujumbura
+BEA,East Asia & Pacific (IBRD-only countries),B4,BEA,Aggregates,Aggregates,wb_wdi,BEA,
+BEC,Europe & Central Asia (IBRD-only countries),B7,BEC,Aggregates,Aggregates,wb_wdi,BEC,
+BEL,Belgium,BE,BEL,Europe & Central Asia,High income,wb_wdi,BEL,Brussels
+BEN,Benin,BJ,BEN,Sub-Saharan Africa ,Lower middle income,wb_wdi,BEN,Porto-Novo
+BFA,Burkina Faso,BF,BFA,Sub-Saharan Africa ,Low income,wb_wdi,BFA,Ouagadougou
+BGD,Bangladesh,BD,BGD,South Asia,Lower middle income,wb_wdi,BGD,Dhaka
+BGR,Bulgaria,BG,BGR,Europe & Central Asia,High income,wb_wdi,BGR,Sofia
+BHI,IBRD countries classified as high income,B1,BHI,Aggregates,Aggregates,wb_wdi,BHI,
+BHR,Bahrain,BH,BHR,"Middle East, North Africa, Afghanistan & Pakistan",High income,wb_wdi,BHR,Manama
+BHS,"Bahamas, The",BS,BHS,Latin America & Caribbean ,High income,wb_wdi,BHS,Nassau
+BIH,Bosnia and Herzegovina,BA,BIH,Europe & Central Asia,Upper middle income,wb_wdi,BIH,Sarajevo
+BLA,Latin America & the Caribbean (IBRD-only countries),B2,BLA,Aggregates,Aggregates,wb_wdi,BLA,
+BLR,Belarus,BY,BLR,Europe & Central Asia,Upper middle income,wb_wdi,BLR,Minsk
+BLZ,Belize,BZ,BLZ,Latin America & Caribbean ,Upper middle income,wb_wdi,BLZ,Belmopan
+BMN,"Middle East, North Africa, Afghanistan & Pakistan (IBRD only)",B3,BMN,Aggregates,Aggregates,wb_wdi,BMN,
+BMU,Bermuda,BM,BMU,North America,High income,wb_wdi,BMU,Hamilton
+BOL,Bolivia,BO,BOL,Latin America & Caribbean ,Lower middle income,wb_wdi,BOL,La Paz
+BRA,Brazil,BR,BRA,Latin America & Caribbean ,Upper middle income,wb_wdi,BRA,Brasilia
+BRB,Barbados,BB,BRB,Latin America & Caribbean ,High income,wb_wdi,BRB,Bridgetown
+BRN,Brunei Darussalam,BN,BRN,East Asia & Pacific,High income,wb_wdi,BRN,Bandar Seri Begawan
+BSS,Sub-Saharan Africa (IBRD-only countries),B6,BSS,Aggregates,Aggregates,wb_wdi,BSS,
+BTN,Bhutan,BT,BTN,South Asia,Lower middle income,wb_wdi,BTN,Thimphu
+BWA,Botswana,BW,BWA,Sub-Saharan Africa ,Upper middle income,wb_wdi,BWA,Gaborone
+CAA,Sub-Saharan Africa (IFC classification),C9,CAA,Aggregates,Aggregates,wb_wdi,CAA,
+CAF,Central African Republic,CF,CAF,Sub-Saharan Africa ,Low income,wb_wdi,CAF,Bangui
+CAN,Canada,CA,CAN,North America,High income,wb_wdi,CAN,Ottawa
+CEA,East Asia and the Pacific (IFC classification),C4,CEA,Aggregates,Aggregates,wb_wdi,CEA,
+CEB,Central Europe and the Baltics,B8,CEB,Aggregates,Aggregates,wb_wdi,CEB,
+CEU,Europe and Central Asia (IFC classification),C5,CEU,Aggregates,Aggregates,wb_wdi,CEU,
+CHE,Switzerland,CH,CHE,Europe & Central Asia,High income,wb_wdi,CHE,Bern
+CHI,Channel Islands,JG,CHI,Europe & Central Asia,High income,wb_wdi,CHI,
+CHL,Chile,CL,CHL,Latin America & Caribbean ,High income,wb_wdi,CHL,Santiago
+CHN,China,CN,CHN,East Asia & Pacific,Upper middle income,wb_wdi,CHN,Beijing
+CIV,Cote d'Ivoire,CI,CIV,Sub-Saharan Africa ,Lower middle income,wb_wdi,CIV,Yamoussoukro
+CLA,Latin America and the Caribbean (IFC classification),C6,CLA,Aggregates,Aggregates,wb_wdi,CLA,
+CME,Middle East and North Africa (IFC classification),C7,CME,Aggregates,Aggregates,wb_wdi,CME,
+CMR,Cameroon,CM,CMR,Sub-Saharan Africa ,Lower middle income,wb_wdi,CMR,Yaounde
+COD,"Congo, Dem. Rep.",CD,COD,Sub-Saharan Africa ,Low income,wb_wdi,COD,Kinshasa
+COG,"Congo, Rep.",CG,COG,Sub-Saharan Africa ,Lower middle income,wb_wdi,COG,Brazzaville
+COL,Colombia,CO,COL,Latin America & Caribbean ,Upper middle income,wb_wdi,COL,Bogota
+COM,Comoros,KM,COM,Sub-Saharan Africa ,Lower middle income,wb_wdi,COM,Moroni
+CPV,Cabo Verde,CV,CPV,Sub-Saharan Africa ,Upper middle income,wb_wdi,CPV,Praia
+CRI,Costa Rica,CR,CRI,Latin America & Caribbean ,High income,wb_wdi,CRI,San Jose
+CSA,South Asia (IFC classification),C8,CSA,Aggregates,Aggregates,wb_wdi,CSA,
+CSS,Caribbean small states,S3,CSS,Aggregates,Aggregates,wb_wdi,CSS,
+CUB,Cuba,CU,CUB,Latin America & Caribbean ,Upper middle income,wb_wdi,CUB,Havana
+CUW,Curacao,CW,CUW,Latin America & Caribbean ,High income,wb_wdi,CUW,Willemstad
+CYM,Cayman Islands,KY,CYM,Latin America & Caribbean ,High income,wb_wdi,CYM,George Town
+CYP,Cyprus,CY,CYP,Europe & Central Asia,High income,wb_wdi,CYP,Nicosia
+CZE,Czechia,CZ,CZE,Europe & Central Asia,High income,wb_wdi,CZE,Prague
+DEA,East Asia & Pacific (IDA-eligible countries),D4,DEA,Aggregates,Aggregates,wb_wdi,DEA,
+DEC,Europe & Central Asia (IDA-eligible countries),D7,DEC,Aggregates,Aggregates,wb_wdi,DEC,
+DEU,Germany,DE,DEU,Europe & Central Asia,High income,wb_wdi,DEU,Berlin
+DJI,Djibouti,DJ,DJI,"Middle East, North Africa, Afghanistan & Pakistan",Lower middle income,wb_wdi,DJI,Djibouti
+DLA,Latin America & the Caribbean (IDA-eligible countries),D2,DLA,Aggregates,Aggregates,wb_wdi,DLA,
+DMA,Dominica,DM,DMA,Latin America & Caribbean ,Upper middle income,wb_wdi,DMA,Roseau
+DMN,"Middle East, North Africa, Afghanistan & Pakistan (IDA total)",D3,DMN,Aggregates,Aggregates,wb_wdi,DMN,
+DNK,Denmark,DK,DNK,Europe & Central Asia,High income,wb_wdi,DNK,Copenhagen
+DNS,IDA countries in Sub-Saharan Africa not classified as fragile situations ,N6,DNS,Aggregates,Aggregates,wb_wdi,DNS,
+DOM,Dominican Republic,DO,DOM,Latin America & Caribbean ,Upper middle income,wb_wdi,DOM,Santo Domingo
+DSA,South Asia (IDA-eligible countries),D5,DSA,Aggregates,Aggregates,wb_wdi,DSA,
+DSF,IDA countries in Sub-Saharan Africa classified as fragile situations ,F6,DSF,Aggregates,Aggregates,wb_wdi,DSF,
+DSS,Sub-Saharan Africa (IDA-eligible countries),D6,DSS,Aggregates,Aggregates,wb_wdi,DSS,
+DZA,Algeria,DZ,DZA,"Middle East, North Africa, Afghanistan & Pakistan",Upper middle income,wb_wdi,DZA,Algiers
+EAP,East Asia & Pacific (excluding high income),4E,EAP,Aggregates,Aggregates,wb_wdi,EAP,
+EAR,Early-demographic dividend,V2,EAR,Aggregates,Aggregates,wb_wdi,EAR,
+EAS,East Asia & Pacific,Z4,EAS,Aggregates,Aggregates,wb_wdi,EAS,
+ECA,Europe & Central Asia (excluding high income),7E,ECA,Aggregates,Aggregates,wb_wdi,ECA,
+ECS,Europe & Central Asia,Z7,ECS,Aggregates,Aggregates,wb_wdi,ECS,
+ECU,Ecuador,EC,ECU,Latin America & Caribbean ,Upper middle income,wb_wdi,ECU,Quito
+EGY,"Egypt, Arab Rep.",EG,EGY,"Middle East, North Africa, Afghanistan & Pakistan",Lower middle income,wb_wdi,EGY,Cairo
+EMU,Euro area,XC,EMU,Aggregates,Aggregates,wb_wdi,EMU,
+ERI,Eritrea,ER,ERI,Sub-Saharan Africa ,Low income,wb_wdi,ERI,Asmara
+ESP,Spain,ES,ESP,Europe & Central Asia,High income,wb_wdi,ESP,Madrid
+EST,Estonia,EE,EST,Europe & Central Asia,High income,wb_wdi,EST,Tallinn
+ETH,Ethiopia,ET,ETH,Sub-Saharan Africa ,Low income,wb_wdi,ETH,Addis Ababa
+EUU,European Union,EU,EUU,Aggregates,Aggregates,wb_wdi,EUU,
+FCV,"Fragility, Conflict, and Violence (FCV) situations",F2,FCV,Aggregates,Aggregates,wb_wdi,FCV,
+FIN,Finland,FI,FIN,Europe & Central Asia,High income,wb_wdi,FIN,Helsinki
+FJI,Fiji,FJ,FJI,East Asia & Pacific,Upper middle income,wb_wdi,FJI,Suva
+FRA,France,FR,FRA,Europe & Central Asia,High income,wb_wdi,FRA,Paris
+FRO,Faroe Islands,FO,FRO,Europe & Central Asia,High income,wb_wdi,FRO,Torshavn
+FSM,"Micronesia, Fed. Sts.",FM,FSM,East Asia & Pacific,Upper middle income,wb_wdi,FSM,Palikir
+FXS,"IDA countries classified as fragile situations, excluding Sub-Saharan Africa",6F,FXS,Aggregates,Aggregates,wb_wdi,FXS,
+GAB,Gabon,GA,GAB,Sub-Saharan Africa ,Upper middle income,wb_wdi,GAB,Libreville
+GBR,United Kingdom,GB,GBR,Europe & Central Asia,High income,wb_wdi,GBR,London
+GEO,Georgia,GE,GEO,Europe & Central Asia,Upper middle income,wb_wdi,GEO,Tbilisi
+GHA,Ghana,GH,GHA,Sub-Saharan Africa ,Lower middle income,wb_wdi,GHA,Accra
+GIB,Gibraltar,GI,GIB,Europe & Central Asia,High income,wb_wdi,GIB,
+GIN,Guinea,GN,GIN,Sub-Saharan Africa ,Lower middle income,wb_wdi,GIN,Conakry
+GMB,"Gambia, The",GM,GMB,Sub-Saharan Africa ,Low income,wb_wdi,GMB,Banjul
+GNB,Guinea-Bissau,GW,GNB,Sub-Saharan Africa ,Low income,wb_wdi,GNB,Bissau
+GNQ,Equatorial Guinea,GQ,GNQ,Sub-Saharan Africa ,Upper middle income,wb_wdi,GNQ,Malabo
+GRC,Greece,GR,GRC,Europe & Central Asia,High income,wb_wdi,GRC,Athens
+GRD,Grenada,GD,GRD,Latin America & Caribbean ,Upper middle income,wb_wdi,GRD,Saint George's
+GRL,Greenland,GL,GRL,Europe & Central Asia,High income,wb_wdi,GRL,Nuuk
+GTM,Guatemala,GT,GTM,Latin America & Caribbean ,Upper middle income,wb_wdi,GTM,Guatemala City
+GUM,Guam,GU,GUM,East Asia & Pacific,High income,wb_wdi,GUM,Agana
+GUY,Guyana,GY,GUY,Latin America & Caribbean ,High income,wb_wdi,GUY,Georgetown
+HIC,High income,XD,HIC,Aggregates,Aggregates,wb_wdi,HIC,
+HKG,"Hong Kong SAR, China",HK,HKG,East Asia & Pacific,High income,wb_wdi,HKG,
+HND,Honduras,HN,HND,Latin America & Caribbean ,Lower middle income,wb_wdi,HND,Tegucigalpa
+HPC,Heavily indebted poor countries (HIPC),XE,HPC,Aggregates,Aggregates,wb_wdi,HPC,
+HRV,Croatia,HR,HRV,Europe & Central Asia,High income,wb_wdi,HRV,Zagreb
+HTI,Haiti,HT,HTI,Latin America & Caribbean ,Lower middle income,wb_wdi,HTI,Port-au-Prince
+HUN,Hungary,HU,HUN,Europe & Central Asia,High income,wb_wdi,HUN,Budapest
+IBB,"IBRD, including blend",ZB,IBB,Aggregates,Aggregates,wb_wdi,IBB,
+IBD,IBRD only,XF,IBD,Aggregates,Aggregates,wb_wdi,IBD,
+IBT,IDA & IBRD total,ZT,IBT,Aggregates,Aggregates,wb_wdi,IBT,
+IDA,IDA total,XG,IDA,Aggregates,Aggregates,wb_wdi,IDA,
+IDB,IDA blend,XH,IDB,Aggregates,Aggregates,wb_wdi,IDB,
+IDN,Indonesia,ID,IDN,East Asia & Pacific,Upper middle income,wb_wdi,IDN,Jakarta
+IDX,IDA only,XI,IDX,Aggregates,Aggregates,wb_wdi,IDX,
+IMN,Isle of Man,IM,IMN,Europe & Central Asia,High income,wb_wdi,IMN,Douglas
+IND,India,IN,IND,South Asia,Lower middle income,wb_wdi,IND,New Delhi
+INX,Not classified,XY,INX,Aggregates,Aggregates,wb_wdi,INX,
+IRL,Ireland,IE,IRL,Europe & Central Asia,High income,wb_wdi,IRL,Dublin
+IRN,"Iran, Islamic Rep.",IR,IRN,"Middle East, North Africa, Afghanistan & Pakistan",Upper middle income,wb_wdi,IRN,Tehran
+IRQ,Iraq,IQ,IRQ,"Middle East, North Africa, Afghanistan & Pakistan",Upper middle income,wb_wdi,IRQ,Baghdad
+ISL,Iceland,IS,ISL,Europe & Central Asia,High income,wb_wdi,ISL,Reykjavik
+ISR,Israel,IL,ISR,"Middle East, North Africa, Afghanistan & Pakistan",High income,wb_wdi,ISR,
+ITA,Italy,IT,ITA,Europe & Central Asia,High income,wb_wdi,ITA,Rome
+JAM,Jamaica,JM,JAM,Latin America & Caribbean ,Upper middle income,wb_wdi,JAM,Kingston
+JOR,Jordan,JO,JOR,"Middle East, North Africa, Afghanistan & Pakistan",Upper middle income,wb_wdi,JOR,Amman
+JPN,Japan,JP,JPN,East Asia & Pacific,High income,wb_wdi,JPN,Tokyo
+KAZ,Kazakhstan,KZ,KAZ,Europe & Central Asia,Upper middle income,wb_wdi,KAZ,Astana
+KEN,Kenya,KE,KEN,Sub-Saharan Africa ,Lower middle income,wb_wdi,KEN,Nairobi
+KGZ,Kyrgyz Republic,KG,KGZ,Europe & Central Asia,Lower middle income,wb_wdi,KGZ,Bishkek
+KHM,Cambodia,KH,KHM,East Asia & Pacific,Lower middle income,wb_wdi,KHM,Phnom Penh
+KIR,Kiribati,KI,KIR,East Asia & Pacific,Lower middle income,wb_wdi,KIR,Tarawa
+KNA,St. Kitts and Nevis,KN,KNA,Latin America & Caribbean ,High income,wb_wdi,KNA,Basseterre
+KOR,"Korea, Rep.",KR,KOR,East Asia & Pacific,High income,wb_wdi,KOR,Seoul
+KWT,Kuwait,KW,KWT,"Middle East, North Africa, Afghanistan & Pakistan",High income,wb_wdi,KWT,Kuwait City
+LAC,Latin America & Caribbean (excluding high income),XJ,LAC,Aggregates,Aggregates,wb_wdi,LAC,
+LAO,Lao PDR,LA,LAO,East Asia & Pacific,Lower middle income,wb_wdi,LAO,Vientiane
+LBN,Lebanon,LB,LBN,"Middle East, North Africa, Afghanistan & Pakistan",Lower middle income,wb_wdi,LBN,Beirut
+LBR,Liberia,LR,LBR,Sub-Saharan Africa ,Low income,wb_wdi,LBR,Monrovia
+LBY,Libya,LY,LBY,"Middle East, North Africa, Afghanistan & Pakistan",Upper middle income,wb_wdi,LBY,Tripoli
+LCA,St. Lucia,LC,LCA,Latin America & Caribbean ,Upper middle income,wb_wdi,LCA,Castries
+LCN,Latin America & Caribbean ,ZJ,LCN,Aggregates,Aggregates,wb_wdi,LCN,
+LDC,Least developed countries: UN classification,XL,LDC,Aggregates,Aggregates,wb_wdi,LDC,
+LIC,Low income,XM,LIC,Aggregates,Aggregates,wb_wdi,LIC,
+LIE,Liechtenstein,LI,LIE,Europe & Central Asia,High income,wb_wdi,LIE,Vaduz
+LKA,Sri Lanka,LK,LKA,South Asia,Upper middle income,wb_wdi,LKA,Colombo
+LMC,Lower middle income,XN,LMC,Aggregates,Aggregates,wb_wdi,LMC,
+LMY,Low & middle income,XO,LMY,Aggregates,Aggregates,wb_wdi,LMY,
+LSO,Lesotho,LS,LSO,Sub-Saharan Africa ,Lower middle income,wb_wdi,LSO,Maseru
+LTE,Late-demographic dividend,V3,LTE,Aggregates,Aggregates,wb_wdi,LTE,
+LTU,Lithuania,LT,LTU,Europe & Central Asia,High income,wb_wdi,LTU,Vilnius
+LUX,Luxembourg,LU,LUX,Europe & Central Asia,High income,wb_wdi,LUX,Luxembourg
+LVA,Latvia,LV,LVA,Europe & Central Asia,High income,wb_wdi,LVA,Riga
+MAC,"Macao SAR, China",MO,MAC,East Asia & Pacific,High income,wb_wdi,MAC,
+MAF,St. Martin (French part),MF,MAF,Latin America & Caribbean ,High income,wb_wdi,MAF,Marigot
+MAR,Morocco,MA,MAR,"Middle East, North Africa, Afghanistan & Pakistan",Lower middle income,wb_wdi,MAR,Rabat
+MCO,Monaco,MC,MCO,Europe & Central Asia,High income,wb_wdi,MCO,Monaco
+MDA,Moldova,MD,MDA,Europe & Central Asia,Upper middle income,wb_wdi,MDA,Chisinau
+MDE,Middle East (developing only),M1,MDE,Aggregates,Aggregates,wb_wdi,MDE,
+MDG,Madagascar,MG,MDG,Sub-Saharan Africa ,Low income,wb_wdi,MDG,Antananarivo
+MDV,Maldives,MV,MDV,South Asia,Upper middle income,wb_wdi,MDV,Male
+MEA,"Middle East, North Africa, Afghanistan & Pakistan",ZQ,MEA,Aggregates,Aggregates,wb_wdi,MEA,
+MEX,Mexico,MX,MEX,Latin America & Caribbean ,Upper middle income,wb_wdi,MEX,Mexico City
+MHL,Marshall Islands,MH,MHL,East Asia & Pacific,Upper middle income,wb_wdi,MHL,Majuro
+MIC,Middle income,XP,MIC,Aggregates,Aggregates,wb_wdi,MIC,
+MKD,North Macedonia,MK,MKD,Europe & Central Asia,Upper middle income,wb_wdi,MKD,Skopje
+MLI,Mali,ML,MLI,Sub-Saharan Africa ,Low income,wb_wdi,MLI,Bamako
+MLT,Malta,MT,MLT,"Middle East, North Africa, Afghanistan & Pakistan",High income,wb_wdi,MLT,Valletta
+MMR,Myanmar,MM,MMR,East Asia & Pacific,Lower middle income,wb_wdi,MMR,Naypyidaw
+MNA,"Middle East, North Africa, Afghanistan & Pakistan (excluding high income)",XQ,MNA,Aggregates,Aggregates,wb_wdi,MNA,
+MNE,Montenegro,ME,MNE,Europe & Central Asia,Upper middle income,wb_wdi,MNE,Podgorica
+MNG,Mongolia,MN,MNG,East Asia & Pacific,Upper middle income,wb_wdi,MNG,Ulaanbaatar
+MNP,Northern Mariana Islands,MP,MNP,East Asia & Pacific,High income,wb_wdi,MNP,Saipan
+MOZ,Mozambique,MZ,MOZ,Sub-Saharan Africa ,Low income,wb_wdi,MOZ,Maputo
+MRT,Mauritania,MR,MRT,Sub-Saharan Africa ,Lower middle income,wb_wdi,MRT,Nouakchott
+MUS,Mauritius,MU,MUS,Sub-Saharan Africa ,Upper middle income,wb_wdi,MUS,Port Louis
+MWI,Malawi,MW,MWI,Sub-Saharan Africa ,Low income,wb_wdi,MWI,Lilongwe
+MYS,Malaysia,MY,MYS,East Asia & Pacific,Upper middle income,wb_wdi,MYS,Kuala Lumpur
+NAC,North America,XU,NAC,Aggregates,Aggregates,wb_wdi,NAC,
+NAF,North Africa,M2,NAF,Aggregates,Aggregates,wb_wdi,NAF,
+NAM,Namibia,NA,NAM,Sub-Saharan Africa ,Lower middle income,wb_wdi,NAM,Windhoek
+NCL,New Caledonia,NC,NCL,East Asia & Pacific,High income,wb_wdi,NCL,Noum'ea
+NER,Niger,NE,NER,Sub-Saharan Africa ,Low income,wb_wdi,NER,Niamey
+NGA,Nigeria,NG,NGA,Sub-Saharan Africa ,Lower middle income,wb_wdi,NGA,Abuja
+NIC,Nicaragua,NI,NIC,Latin America & Caribbean ,Lower middle income,wb_wdi,NIC,Managua
+NLD,Netherlands,NL,NLD,Europe & Central Asia,High income,wb_wdi,NLD,Amsterdam
+NOR,Norway,NO,NOR,Europe & Central Asia,High income,wb_wdi,NOR,Oslo
+NPL,Nepal,NP,NPL,South Asia,Lower middle income,wb_wdi,NPL,Kathmandu
+NRS,Non-resource rich Sub-Saharan Africa countries,6X,NRS,Aggregates,Aggregates,wb_wdi,NRS,
+NRU,Naoero,NR,NRU,East Asia & Pacific,High income,wb_wdi,NRU,Yaren District
+NXS,"IDA countries not classified as fragile situations, excluding Sub-Saharan Africa",6N,NXS,Aggregates,Aggregates,wb_wdi,NXS,
+NZL,New Zealand,NZ,NZL,East Asia & Pacific,High income,wb_wdi,NZL,Wellington
+OED,OECD members,OE,OED,Aggregates,Aggregates,wb_wdi,OED,
+OMN,Oman,OM,OMN,"Middle East, North Africa, Afghanistan & Pakistan",High income,wb_wdi,OMN,Muscat
+OSS,Other small states,S4,OSS,Aggregates,Aggregates,wb_wdi,OSS,
+PAK,Pakistan,PK,PAK,"Middle East, North Africa, Afghanistan & Pakistan",Lower middle income,wb_wdi,PAK,Islamabad
+PAN,Panama,PA,PAN,Latin America & Caribbean ,High income,wb_wdi,PAN,Panama City
+PER,Peru,PE,PER,Latin America & Caribbean ,Upper middle income,wb_wdi,PER,Lima
+PHL,Philippines,PH,PHL,East Asia & Pacific,Upper middle income,wb_wdi,PHL,Manila
+PLW,Palau,PW,PLW,East Asia & Pacific,High income,wb_wdi,PLW,Koror
+PNG,Papua New Guinea,PG,PNG,East Asia & Pacific,Lower middle income,wb_wdi,PNG,Port Moresby
+POL,Poland,PL,POL,Europe & Central Asia,High income,wb_wdi,POL,Warsaw
+PRE,Pre-demographic dividend,V1,PRE,Aggregates,Aggregates,wb_wdi,PRE,
+PRI,Puerto Rico (US),PR,PRI,Latin America & Caribbean ,High income,wb_wdi,PRI,San Juan
+PRK,"Korea, Dem. People's Rep.",KP,PRK,East Asia & Pacific,Low income,wb_wdi,PRK,Pyongyang
+PRT,Portugal,PT,PRT,Europe & Central Asia,High income,wb_wdi,PRT,Lisbon
+PRY,Paraguay,PY,PRY,Latin America & Caribbean ,Upper middle income,wb_wdi,PRY,Asuncion
+PSE,West Bank and Gaza,PS,PSE,"Middle East, North Africa, Afghanistan & Pakistan",Lower middle income,wb_wdi,PSE,
+PSS,Pacific island small states,S2,PSS,Aggregates,Aggregates,wb_wdi,PSS,
+PST,Post-demographic dividend,V4,PST,Aggregates,Aggregates,wb_wdi,PST,
+PYF,French Polynesia,PF,PYF,East Asia & Pacific,High income,wb_wdi,PYF,Papeete
+QAT,Qatar,QA,QAT,"Middle East, North Africa, Afghanistan & Pakistan",High income,wb_wdi,QAT,Doha
+ROU,Romania,RO,ROU,Europe & Central Asia,High income,wb_wdi,ROU,Bucharest
+RRS,Resource rich Sub-Saharan Africa countries,R6,RRS,Aggregates,Aggregates,wb_wdi,RRS,
+RUS,Russian Federation,RU,RUS,Europe & Central Asia,High income,wb_wdi,RUS,Moscow
+RWA,Rwanda,RW,RWA,Sub-Saharan Africa ,Low income,wb_wdi,RWA,Kigali
+SAS,South Asia,8S,SAS,Aggregates,Aggregates,wb_wdi,SAS,
+SAU,Saudi Arabia,SA,SAU,"Middle East, North Africa, Afghanistan & Pakistan",High income,wb_wdi,SAU,Riyadh
+SDN,Sudan,SD,SDN,Sub-Saharan Africa ,Low income,wb_wdi,SDN,Khartoum
+SEN,Senegal,SN,SEN,Sub-Saharan Africa ,Lower middle income,wb_wdi,SEN,Dakar
+SGP,Singapore,SG,SGP,East Asia & Pacific,High income,wb_wdi,SGP,Singapore
+SLB,Solomon Islands,SB,SLB,East Asia & Pacific,Lower middle income,wb_wdi,SLB,Honiara
+SLE,Sierra Leone,SL,SLE,Sub-Saharan Africa ,Low income,wb_wdi,SLE,Freetown
+SLV,El Salvador,SV,SLV,Latin America & Caribbean ,Upper middle income,wb_wdi,SLV,San Salvador
+SMR,San Marino,SM,SMR,Europe & Central Asia,High income,wb_wdi,SMR,San Marino
+SOM,"Somalia, Fed. Rep.",SO,SOM,Sub-Saharan Africa ,Low income,wb_wdi,SOM,Mogadishu
+SRB,Serbia,RS,SRB,Europe & Central Asia,Upper middle income,wb_wdi,SRB,Belgrade
+SSA,Sub-Saharan Africa (excluding high income),ZF,SSA,Aggregates,Aggregates,wb_wdi,SSA,
+SSD,South Sudan,SS,SSD,Sub-Saharan Africa ,Low income,wb_wdi,SSD,Juba
+SSF,Sub-Saharan Africa ,ZG,SSF,Aggregates,Aggregates,wb_wdi,SSF,
+SST,Small states,S1,SST,Aggregates,Aggregates,wb_wdi,SST,
+STP,Sao Tome and Principe,ST,STP,Sub-Saharan Africa ,Lower middle income,wb_wdi,STP,Sao Tome
+SUR,Suriname,SR,SUR,Latin America & Caribbean ,Upper middle income,wb_wdi,SUR,Paramaribo
+SVK,Slovak Republic,SK,SVK,Europe & Central Asia,High income,wb_wdi,SVK,Bratislava
+SVN,Slovenia,SI,SVN,Europe & Central Asia,High income,wb_wdi,SVN,Ljubljana
+SWE,Sweden,SE,SWE,Europe & Central Asia,High income,wb_wdi,SWE,Stockholm
+SWZ,Eswatini,SZ,SWZ,Sub-Saharan Africa ,Lower middle income,wb_wdi,SWZ,Mbabane
+SXM,Sint Maarten (Dutch part),SX,SXM,Latin America & Caribbean ,High income,wb_wdi,SXM,Philipsburg
+SXZ,Sub-Saharan Africa excluding South Africa,A4,SXZ,Aggregates,Aggregates,wb_wdi,SXZ,
+SYC,Seychelles,SC,SYC,Sub-Saharan Africa ,High income,wb_wdi,SYC,Victoria
+SYR,Syrian Arab Republic,SY,SYR,"Middle East, North Africa, Afghanistan & Pakistan",Low income,wb_wdi,SYR,Damascus
+TCA,Turks and Caicos Islands,TC,TCA,Latin America & Caribbean ,High income,wb_wdi,TCA,Grand Turk
+TCD,Chad,TD,TCD,Sub-Saharan Africa ,Low income,wb_wdi,TCD,N'Djamena
+TEA,East Asia & Pacific (IDA & IBRD countries),T4,TEA,Aggregates,Aggregates,wb_wdi,TEA,
+TEC,Europe & Central Asia (IDA & IBRD countries),T7,TEC,Aggregates,Aggregates,wb_wdi,TEC,
+TGO,Togo,TG,TGO,Sub-Saharan Africa ,Lower middle income,wb_wdi,TGO,Lome
+THA,Thailand,TH,THA,East Asia & Pacific,Upper middle income,wb_wdi,THA,Bangkok
+TJK,Tajikistan,TJ,TJK,Europe & Central Asia,Lower middle income,wb_wdi,TJK,Dushanbe
+TKM,Turkmenistan,TM,TKM,Europe & Central Asia,Upper middle income,wb_wdi,TKM,Ashgabat
+TLA,Latin America & the Caribbean (IDA & IBRD countries),T2,TLA,Aggregates,Aggregates,wb_wdi,TLA,
+TLS,Timor-Leste,TL,TLS,East Asia & Pacific,Lower middle income,wb_wdi,TLS,Dili
+TMN,"Middle East, North Africa, Afghanistan & Pakistan (IDA & IBRD)",T3,TMN,Aggregates,Aggregates,wb_wdi,TMN,
+TON,Tonga,TO,TON,East Asia & Pacific,Upper middle income,wb_wdi,TON,Nuku'alofa
+TSA,South Asia (IDA & IBRD),T5,TSA,Aggregates,Aggregates,wb_wdi,TSA,
+TSS,Sub-Saharan Africa (IDA & IBRD countries),T6,TSS,Aggregates,Aggregates,wb_wdi,TSS,
+TTO,Trinidad and Tobago,TT,TTO,Latin America & Caribbean ,High income,wb_wdi,TTO,Port-of-Spain
+TUN,Tunisia,TN,TUN,"Middle East, North Africa, Afghanistan & Pakistan",Lower middle income,wb_wdi,TUN,Tunis
+TUR,Turkiye,TR,TUR,Europe & Central Asia,Upper middle income,wb_wdi,TUR,Ankara
+TUV,Tuvalu,TV,TUV,East Asia & Pacific,Upper middle income,wb_wdi,TUV,Funafuti
+TZA,Tanzania,TZ,TZA,Sub-Saharan Africa ,Lower middle income,wb_wdi,TZA,Dodoma
+UGA,Uganda,UG,UGA,Sub-Saharan Africa ,Low income,wb_wdi,UGA,Kampala
+UKR,Ukraine,UA,UKR,Europe & Central Asia,Upper middle income,wb_wdi,UKR,Kiev
+UMC,Upper middle income,XT,UMC,Aggregates,Aggregates,wb_wdi,UMC,
+URY,Uruguay,UY,URY,Latin America & Caribbean ,High income,wb_wdi,URY,Montevideo
+USA,United States,US,USA,North America,High income,wb_wdi,USA,Washington D.C.
+UZB,Uzbekistan,UZ,UZB,Europe & Central Asia,Lower middle income,wb_wdi,UZB,Tashkent
+VCT,St. Vincent and the Grenadines,VC,VCT,Latin America & Caribbean ,Upper middle income,wb_wdi,VCT,Kingstown
+VEN,"Venezuela, RB",VE,VEN,Latin America & Caribbean ,Lower middle income,wb_wdi,VEN,Caracas
+VGB,British Virgin Islands,VG,VGB,Latin America & Caribbean ,High income,wb_wdi,VGB,Road Town
+VIR,Virgin Islands (U.S.),VI,VIR,Latin America & Caribbean ,High income,wb_wdi,VIR,Charlotte Amalie
+VNM,Viet Nam,VN,VNM,East Asia & Pacific,Upper middle income,wb_wdi,VNM,Hanoi
+VUT,Vanuatu,VU,VUT,East Asia & Pacific,Lower middle income,wb_wdi,VUT,Port-Vila
+WLD,World,1W,WLD,Aggregates,Aggregates,wb_wdi,WLD,
+WSM,Samoa,WS,WSM,East Asia & Pacific,Upper middle income,wb_wdi,WSM,Apia
+XKX,Kosovo,XK,XKX,Europe & Central Asia,Upper middle income,wb_wdi,XKX,Pristina
+XZN,Sub-Saharan Africa excluding South Africa and Nigeria,A5,XZN,Aggregates,Aggregates,wb_wdi,XZN,
+YEM,"Yemen, Rep.",YE,YEM,"Middle East, North Africa, Afghanistan & Pakistan",Low income,wb_wdi,YEM,Sana'a
+ZAF,South Africa,ZA,ZAF,Sub-Saharan Africa ,Upper middle income,wb_wdi,ZAF,Pretoria
+ZMB,Zambia,ZM,ZMB,Sub-Saharan Africa ,Lower middle income,wb_wdi,ZMB,Lusaka
+ZWE,Zimbabwe,ZW,ZWE,Sub-Saharan Africa ,Lower middle income,wb_wdi,ZWE,Harare

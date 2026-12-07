@@ -1,1 +1,9 @@
 issue_id,source_id,indicator_code,geo_code,year,severity,description,resolution_status,notes
+q-gdp-not-disposable,wb_wdi,NY.GDP.PCAP.PP.KD,,,high,GDP per capita PPP must not be used as household disposable income for HEFI.,documented,Quality red line from project context
+q-wdi-ilo-modeled,wb_wdi,SL.UEM.TOTL.ZS,,,medium,"Several WDI labour series are modeled ILO estimates, not direct national observations.",documented,Prefer ILOSTAT observed series when both exist; flag estimated vs observed
+q-cpi-base-conflict,wb_wdi|ilostat,FP.CPI.TOTL vs CPI_XCPI_COI_RT_A,,,high,WB CPI base 2010=100 vs ILO CPI base 2017=100 (COICOP). Not interchangeable without rebasing.,documented,Cross-source definition conflict
+q-consumption-npish,wb_wdi,NE.CON.PRVT.PC.KD,,,medium,Series is Households AND NPISHs final consumption per capita — not pure household consumption.,documented,Do not treat as necessary living cost
+q-no-hh-balance-sheet,p0,,,,high,P0 downloads lack household asset stocks and liability/debt-service series required for full HEFI resilience/surplus modules.,open,"Need P1 WID wealth, BIS DSR/credit; do not use house prices or savings%GDP as assets/liabilities"
+q-sparse-shared-prosperity,wb_wdi,SI.SPR.PCAP.ZG,,,medium,"Shared prosperity growth series very sparse: n_obs=123, economies≈123.",documented,Expected survey sparsity; not a download failure
+q-oecd-not-global,oecd_de,DSD_EARNINGS@AV_AN_WAGE,,,medium,"OECD earnings/household flows cover members/partners only (n_geo_codes_in_P0_oecd≈58), not global.",documented,Use for high-income enrichment; not global HEFI backbone
+q-unemp-dual-source,wb_wdi|ilostat,SL.UEM.TOTL.ZS vs UNE_DEAP_SEX_AGE_RT_A,,,medium,Overlapping unemployment concepts from WDI (modeled) and ILOSTAT (by sex/age). Values/definitions may diverge.,documented,Pick one primary series per country-year with provenance

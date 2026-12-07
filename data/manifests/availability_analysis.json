@@ -1,0 +1,922 @@
+{
+  "year_window": "2000–latest in files",
+  "wb_geography_catalog": {
+    "total_rows": 296,
+    "countries_economies_non_aggregate": 217,
+    "aggregates": 79
+  },
+  "economies_obtained": {
+    "wb_wdi_iso3_countries_with_any_obs": 217,
+    "wb_wdi_aggregate_codes_with_any_obs": 48,
+    "ilostat_distinct_ref_areas": 319,
+    "oecd_distinct_ref_areas": 58
+  },
+  "population_method": {
+    "series": "wb_wdi:SP.POP.TOTL",
+    "rule": "For each non-aggregate WB country, take the latest available year in 2000–present; sum populations. Shares use this denominator.",
+    "n_countries_with_pop": 217,
+    "world_pop_sum_latest": 8192078152.0,
+    "note": "This is NOT UN world total if some countries lack SP.POP.TOTL; it is the sum over countries present in the WDI pull."
+  },
+  "blocks": {
+    "income": {
+      "description": "Income / earnings / adj. national income per capita",
+      "primary_codes": [
+        [
+          "wb_wdi",
+          "NY.ADJ.NNTY.PC.KD"
+        ],
+        [
+          "oecd_de",
+          "DSD_EARNINGS@AV_AN_WAGE"
+        ],
+        [
+          "ilostat",
+          "EAR_EMTA_SEX_NB_A"
+        ],
+        [
+          "ilostat",
+          "EAR_EHRA_SEX_NB_A"
+        ]
+      ],
+      "n_countries": 188,
+      "population": {
+        "n_countries": 188,
+        "population_sum_latest": 8142694970.0,
+        "share_of_wb_country_pop": 0.9939718370499256,
+        "pop_year_mode": 2025
+      }
+    },
+    "consumption": {
+      "description": "Households & NPISHs final consumption expenditure per capita",
+      "primary_codes": [
+        [
+          "wb_wdi",
+          "NE.CON.PRVT.PC.KD"
+        ]
+      ],
+      "n_countries": 180,
+      "population": {
+        "n_countries": 180,
+        "population_sum_latest": 7719733062.0,
+        "share_of_wb_country_pop": 0.9423412373227076,
+        "pop_year_mode": 2025
+      }
+    },
+    "assets": {
+      "description": "Household assets / wealth stocks (largely unavailable in P0)",
+      "primary_codes": [],
+      "n_countries": 0,
+      "population": {
+        "n_countries": 0,
+        "population_sum_latest": 0.0,
+        "share_of_wb_country_pop": 0.0,
+        "pop_year_mode": null
+      }
+    },
+    "liabilities": {
+      "description": "Household liabilities / debt service (not in P0 downloads)",
+      "primary_codes": [],
+      "n_countries": 0,
+      "population": {
+        "n_countries": 0,
+        "population_sum_latest": 0.0,
+        "share_of_wb_country_pop": 0.0,
+        "pop_year_mode": null
+      }
+    },
+    "working_time": {
+      "description": "Hours worked / part-time employment",
+      "primary_codes": [
+        [
+          "ilostat",
+          "HOW_TEMP_SEX_NB_A"
+        ],
+        [
+          "ilostat",
+          "HOW_2TOT_SEX_NB_A"
+        ],
+        [
+          "ilostat",
+          "EMP_TEMP_SEX_HOW_NB_A"
+        ],
+        [
+          "wb_wdi",
+          "SL.TLF.PART.ZS"
+        ]
+      ],
+      "n_countries": 199,
+      "population": {
+        "n_countries": 199,
+        "population_sum_latest": 8191010734.0,
+        "share_of_wb_country_pop": 0.9998697011942276,
+        "pop_year_mode": 2025
+      }
+    }
+  },
+  "complete_income_consumption_working_time": {
+    "definition": "Intersection of countries with ≥1 primary income series AND consumption NE.CON.PRVT.PC.KD AND ≥1 working-time series (ISO3 ∩ WB countries).",
+    "n_countries": 166,
+    "population": {
+      "n_countries": 166,
+      "population_sum_latest": 7708851117.0,
+      "share_of_wb_country_pop": 0.9410128875684584,
+      "pop_year_mode": 2025
+    },
+    "assets_and_liabilities_primary_in_p0": false,
+    "complete_including_assets_liabilities_n": 0
+  },
+  "priority_ready_for_basic_hefi": {
+    "definition": "complete_core ∩ FP.CPI.TOTL ∩ SP.POP.TOTL (ISO3 countries). Still missing household assets/liabilities for FULL HEFI.",
+    "n_countries": 161,
+    "population": {
+      "n_countries": 161,
+      "population_sum_latest": 7629186680.0,
+      "share_of_wb_country_pop": 0.931288317621509,
+      "pop_year_mode": 2025
+    },
+    "top15_by_population": [
+      {
+        "geo_code": "IND",
+        "geo_name": "India",
+        "population": 1463865525.0,
+        "pop_year": 2025,
+        "region": "South Asia",
+        "income_group": "Lower middle income"
+      },
+      {
+        "geo_code": "CHN",
+        "geo_name": "China",
+        "population": 1406585000.0,
+        "pop_year": 2025,
+        "region": "East Asia & Pacific",
+        "income_group": "Upper middle income"
+      },
+      {
+        "geo_code": "USA",
+        "geo_name": "United States",
+        "population": 341784857.0,
+        "pop_year": 2025,
+        "region": "North America",
+        "income_group": "High income"
+      },
+      {
+        "geo_code": "IDN",
+        "geo_name": "Indonesia",
+        "population": 285721236.0,
+        "pop_year": 2025,
+        "region": "East Asia & Pacific",
+        "income_group": "Upper middle income"
+      },
+      {
+        "geo_code": "PAK",
+        "geo_name": "Pakistan",
+        "population": 255219554.0,
+        "pop_year": 2025,
+        "region": "Middle East, North Africa, Afghanistan & Pakistan",
+        "income_group": "Lower middle income"
+      },
+      {
+        "geo_code": "BRA",
+        "geo_name": "Brazil",
+        "population": 212812405.0,
+        "pop_year": 2025,
+        "region": "Latin America & Caribbean ",
+        "income_group": "Upper middle income"
+      },
+      {
+        "geo_code": "BGD",
+        "geo_name": "Bangladesh",
+        "population": 175686899.0,
+        "pop_year": 2025,
+        "region": "South Asia",
+        "income_group": "Lower middle income"
+      },
+      {
+        "geo_code": "RUS",
+        "geo_name": "Russian Federation",
+        "population": 143513328.0,
+        "pop_year": 2025,
+        "region": "Europe & Central Asia",
+        "income_group": "High income"
+      },
+      {
+        "geo_code": "ETH",
+        "geo_name": "Ethiopia",
+        "population": 135472051.0,
+        "pop_year": 2025,
+        "region": "Sub-Saharan Africa ",
+        "income_group": "Low income"
+      },
+      {
+        "geo_code": "MEX",
+        "geo_name": "Mexico",
+        "population": 131946900.0,
+        "pop_year": 2025,
+        "region": "Latin America & Caribbean ",
+        "income_group": "Upper middle income"
+      },
+      {
+        "geo_code": "JPN",
+        "geo_name": "Japan",
+        "population": 123366734.0,
+        "pop_year": 2025,
+        "region": "East Asia & Pacific",
+        "income_group": "High income"
+      },
+      {
+        "geo_code": "EGY",
+        "geo_name": "Egypt, Arab Rep.",
+        "population": 118365995.0,
+        "pop_year": 2025,
+        "region": "Middle East, North Africa, Afghanistan & Pakistan",
+        "income_group": "Lower middle income"
+      },
+      {
+        "geo_code": "PHL",
+        "geo_name": "Philippines",
+        "population": 116786962.0,
+        "pop_year": 2025,
+        "region": "East Asia & Pacific",
+        "income_group": "Upper middle income"
+      },
+      {
+        "geo_code": "COD",
+        "geo_name": "Congo, Dem. Rep.",
+        "population": 112832473.0,
+        "pop_year": 2025,
+        "region": "Sub-Saharan Africa ",
+        "income_group": "Low income"
+      },
+      {
+        "geo_code": "VNM",
+        "geo_name": "Viet Nam",
+        "population": 101598527.0,
+        "pop_year": 2025,
+        "region": "East Asia & Pacific",
+        "income_group": "Upper middle income"
+      }
+    ]
+  },
+  "coverage_estimates": {
+    "basic_hefi_population_share": {
+      "n_countries": 161,
+      "population_sum_latest": 7629186680.0,
+      "share_of_wb_country_pop": 0.931288317621509,
+      "pop_year_mode": 2025
+    },
+    "full_hefi_population_share": {
+      "n_countries": 0,
+      "population_sum_latest": 0,
+      "share_of_wb_country_pop": 0.0,
+      "reason": "No P0 primary household asset stock + liability/debt-service coverage; full HEFI not population-ready from P0 alone."
+    }
+  },
+  "per_indicator": [
+    {
+      "source_id": "ilostat",
+      "indicator_code": "CPI_XCPI_COI_RT",
+      "geo_code": "n=198",
+      "year_min": 2000,
+      "year_max": 2025,
+      "n_years": 26,
+      "n_obs": 41752,
+      "n_economies": 198,
+      "missingness_notes": "source_native_geo_codes",
+      "sample_geos": "ABW,AFG,AGO,AIA,ALB,ARE,ARG,ARM,ATG,AUS,AUT,AZE"
+    },
+    {
+      "source_id": "ilostat",
+      "indicator_code": "EAR_EHRA_SEX_NB",
+      "geo_code": "n=107",
+      "year_min": 2000,
+      "year_max": 2025,
+      "n_years": 26,
+      "n_obs": 2727,
+      "n_economies": 107,
+      "missingness_notes": "source_native_geo_codes",
+      "sample_geos": "AFG,AGO,ARG,ARM,ATG,BDI,BEN,BFA,BGD,BHS,BIH,BLZ"
+    },
+    {
+      "source_id": "ilostat",
+      "indicator_code": "EAR_EHRM_SEX_NB",
+      "geo_code": "n=107",
+      "year_min": 2000,
+      "year_max": 2025,
+      "n_years": 26,
+      "n_obs": 2718,
+      "n_economies": 107,
+      "missingness_notes": "source_native_geo_codes",
+      "sample_geos": "AFG,AGO,ARG,ARM,ATG,BDI,BEN,BFA,BGD,BHS,BIH,BLZ"
+    },
+    {
+      "source_id": "ilostat",
+      "indicator_code": "EAR_EMTA_SEX_NB",
+      "geo_code": "n=158",
+      "year_min": 2000,
+      "year_max": 2025,
+      "n_years": 26,
+      "n_obs": 5100,
+      "n_economies": 158,
+      "missingness_notes": "source_native_geo_codes",
+      "sample_geos": "AFG,AGO,ARG,ARM,ATG,AUS,AUT,AZE,BDI,BEL,BEN,BFA"
+    },
+    {
+      "source_id": "ilostat",
+      "indicator_code": "EAR_EMTM_SEX_NB",
+      "geo_code": "n=151",
+      "year_min": 2000,
+      "year_max": 2025,
+      "n_years": 26,
+      "n_obs": 4987,
+      "n_economies": 151,
+      "missingness_notes": "source_native_geo_codes",
+      "sample_geos": "AFG,AGO,ARG,ARM,ATG,AUS,AUT,BDI,BEL,BEN,BFA,BGD"
+    },
+    {
+      "source_id": "ilostat",
+      "indicator_code": "EAR_INEE_NOC_NB",
+      "geo_code": "n=175",
+      "year_min": 2000,
+      "year_max": 2026,
+      "n_years": 27,
+      "n_obs": 3643,
+      "n_economies": 175,
+      "missingness_notes": "source_native_geo_codes",
+      "sample_geos": "AFG,AGO,ALB,AND,ARG,ARM,ATG,AUS,AZE,BDI,BEL,BEN"
+    },
+    {
+      "source_id": "ilostat",
+      "indicator_code": "EAR_XTLP_SEX_RT",
+      "geo_code": "n=138",
+      "year_min": 2000,
+      "year_max": 2025,
+      "n_years": 26,
+      "n_obs": 4399,
+      "n_economies": 138,
+      "missingness_notes": "source_native_geo_codes",
+      "sample_geos": "AFG,AGO,ARG,ARM,ATG,AUS,AUT,AZE,BDI,BEL,BEN,BFA"
+    },
+    {
+      "source_id": "ilostat",
+      "indicator_code": "EMP_2EMP_SEX_ECO_NB",
+      "geo_code": "n=270",
+      "year_min": 2000,
+      "year_max": 2026,
+      "n_years": 27,
+      "n_obs": 738888,
+      "n_economies": 270,
+      "missingness_notes": "source_native_geo_codes",
+      "sample_geos": "AFG,AGO,ALB,ARE,ARG,ARM,AUS,AUT,AZE,BDI,BEL,BEN"
+    },
+    {
+      "source_id": "ilostat",
+      "indicator_code": "EMP_2WAP_SEX_AGE_RT",
+      "geo_code": "n=270",
+      "year_min": 2000,
+      "year_max": 2026,
+      "n_years": 27,
+      "n_obs": 65196,
+      "n_economies": 270,
+      "missingness_notes": "source_native_geo_codes",
+      "sample_geos": "AFG,AGO,ALB,ARE,ARG,ARM,AUS,AUT,AZE,BDI,BEL,BEN"
+    },
+    {
+      "source_id": "ilostat",
+      "indicator_code": "EMP_TEMP_SEX_HOW_NB",
+      "geo_code": "n=180",
+      "year_min": 2000,
+      "year_max": 2025,
+      "n_years": 26,
+      "n_obs": 53350,
+      "n_economies": 180,
+      "missingness_notes": "source_native_geo_codes",
+      "sample_geos": "AFG,AGO,ALB,ARE,ARG,ARM,ATG,AUS,AUT,AZE,BDI,BEL"
+    },
+    {
+      "source_id": "ilostat",
+      "indicator_code": "HOW_2TOT_SEX_NB",
+      "geo_code": "n=276",
+      "year_min": 2005,
+      "year_max": 2026,
+      "n_years": 22,
+      "n_obs": 18159,
+      "n_economies": 276,
+      "missingness_notes": "source_native_geo_codes",
+      "sample_geos": "AFG,AGO,ALB,ARE,ARG,ARM,AUS,AUT,AZE,BDI,BEL,BEN"
+    },
+    {
+      "source_id": "ilostat",
+      "indicator_code": "HOW_TEMP_SEX_NB",
+      "geo_code": "n=248",
+      "year_min": 2000,
+      "year_max": 2026,
+      "n_years": 27,
+      "n_obs": 11496,
+      "n_economies": 248,
+      "missingness_notes": "source_native_geo_codes",
+      "sample_geos": "AFG,AGO,ALB,ARE,ARG,ARM,ATG,AUT,BDI,BEL,BEN,BFA"
+    },
+    {
+      "source_id": "ilostat",
+      "indicator_code": "SDG_0111_SEX_AGE_RT",
+      "geo_code": "n=200",
+      "year_min": 2000,
+      "year_max": 2025,
+      "n_years": 26,
+      "n_obs": 43545,
+      "n_economies": 200,
+      "missingness_notes": "source_native_geo_codes",
+      "sample_geos": "AFG,AGO,ALB,ARG,ARM,AZE,BDI,BEN,BFA,BGD,BHS,BIH"
+    },
+    {
+      "source_id": "ilostat",
+      "indicator_code": "SDG_0131_SEX_SOC_RT",
+      "geo_code": "n=303",
+      "year_min": 2000,
+      "year_max": 2025,
+      "n_years": 26,
+      "n_obs": 36286,
+      "n_economies": 303,
+      "missingness_notes": "source_native_geo_codes",
+      "sample_geos": "ABW,AFG,AGO,AIA,ALB,AND,ARE,ARG,ARM,ATG,AUS,AUT"
+    },
+    {
+      "source_id": "ilostat",
+      "indicator_code": "SDG_0851_SEX_OCU_NB",
+      "geo_code": "n=137",
+      "year_min": 2000,
+      "year_max": 2025,
+      "n_years": 26,
+      "n_obs": 46399,
+      "n_economies": 137,
+      "missingness_notes": "source_native_geo_codes",
+      "sample_geos": "AFG,AGO,ALB,ARG,ARM,AUT,BDI,BEL,BFA,BGD,BGR,BHS"
+    },
+    {
+      "source_id": "ilostat",
+      "indicator_code": "SDG_0852_SEX_AGE_RT",
+      "geo_code": "n=302",
+      "year_min": 2000,
+      "year_max": 2026,
+      "n_years": 27,
+      "n_obs": 47478,
+      "n_economies": 302,
+      "missingness_notes": "source_native_geo_codes",
+      "sample_geos": "ABW,AFG,AGO,AIA,ALB,ANT,ARE,ARG,ARM,ASM,ATG,AUS"
+    },
+    {
+      "source_id": "ilostat",
+      "indicator_code": "UNE_DEAP_SEX_AGE_RT",
+      "geo_code": "n=303",
+      "year_min": 2000,
+      "year_max": 2026,
+      "n_years": 27,
+      "n_obs": 237344,
+      "n_economies": 303,
+      "missingness_notes": "source_native_geo_codes",
+      "sample_geos": "ABW,AFG,AGO,AIA,ALB,ANT,ARE,ARG,ARM,ASM,ATG,AUS"
+    },
+    {
+      "source_id": "oecd_de",
+      "indicator_code": "DSD_AN_HOUSE_PRICES@DF_HOUSE_PRICES",
+      "geo_code": "n=51",
+      "year_min": 2000,
+      "year_max": 2026,
+      "n_years": 27,
+      "n_obs": 35603,
+      "n_economies": 51,
+      "missingness_notes": "source_native_geo_codes",
+      "sample_geos": "AUS,AUT,BEL,BGR,BRA,CAN,CHE,CHL,CHN,COL,CRI,CZE"
+    },
+    {
+      "source_id": "oecd_de",
+      "indicator_code": "DSD_EARNINGS@AV_AN_WAGE",
+      "geo_code": "n=39",
+      "year_min": 2000,
+      "year_max": 2025,
+      "n_years": 26,
+      "n_obs": 1003,
+      "n_economies": 39,
+      "missingness_notes": "source_native_geo_codes",
+      "sample_geos": "AUS,AUT,BEL,CAN,CHE,CHL,COL,CRI,CZE,DEU,DNK,ESP"
+    },
+    {
+      "source_id": "oecd_de",
+      "indicator_code": "DSD_EARNINGS@DEC_I",
+      "geo_code": "n=50",
+      "year_min": 2000,
+      "year_max": 2025,
+      "n_years": 26,
+      "n_obs": 7704,
+      "n_economies": 50,
+      "missingness_notes": "source_native_geo_codes",
+      "sample_geos": "ARG,AUS,AUT,BEL,BGR,BRA,CAN,CHE,CHL,COL,CRI,CYP"
+    },
+    {
+      "source_id": "oecd_de",
+      "indicator_code": "DSD_EARNINGS@GENDER_WAGE_GAP",
+      "geo_code": "n=50",
+      "year_min": 2000,
+      "year_max": 2025,
+      "n_years": 26,
+      "n_obs": 3132,
+      "n_economies": 50,
+      "missingness_notes": "source_native_geo_codes",
+      "sample_geos": "ARG,AUS,AUT,BEL,BGR,BRA,CAN,CHE,CHL,COL,CRI,CYP"
+    },
+    {
+      "source_id": "oecd_de",
+      "indicator_code": "DSD_EARNINGS@MIN2AVE",
+      "geo_code": "n=33",
+      "year_min": 2000,
+      "year_max": 2025,
+      "n_years": 26,
+      "n_obs": 1559,
+      "n_economies": 33,
+      "missingness_notes": "source_native_geo_codes",
+      "sample_geos": "AUS,BEL,BGR,CAN,CHL,COL,CRI,CZE,DEU,ESP,EST,FRA"
+    },
+    {
+      "source_id": "oecd_de",
+      "indicator_code": "DSD_EARNINGS@RMW",
+      "geo_code": "n=36",
+      "year_min": 2000,
+      "year_max": 2025,
+      "n_years": 26,
+      "n_obs": 3684,
+      "n_economies": 36,
+      "missingness_notes": "source_native_geo_codes",
+      "sample_geos": "AUS,BEL,BGR,BRA,CAN,CHL,COL,CRI,CZE,DEU,ESP,EST"
+    },
+    {
+      "source_id": "oecd_de",
+      "indicator_code": "DSD_EGDNA_INC_HHT@DF_INC_HHT",
+      "geo_code": "n=18",
+      "year_min": 2000,
+      "year_max": 2023,
+      "n_years": 24,
+      "n_obs": 50035,
+      "n_economies": 18,
+      "missingness_notes": "source_native_geo_codes",
+      "sample_geos": "AUS,BEL,CAN,CRI,CZE,FRA,GBR,IRL,ISR,ITA,KOR,MEX"
+    },
+    {
+      "source_id": "oecd_de",
+      "indicator_code": "DSD_NAAG@DF_NAAG_V",
+      "geo_code": "n=46",
+      "year_min": 2000,
+      "year_max": 2025,
+      "n_years": 26,
+      "n_obs": 19310,
+      "n_economies": 46,
+      "missingness_notes": "source_native_geo_codes",
+      "sample_geos": "AUS,AUT,BEL,BRA,CAN,CHE,CHL,CHN,COL,CRI,CZE,DEU"
+    },
+    {
+      "source_id": "wb_wdi",
+      "indicator_code": "BX.TRF.PWKR.DT.GD.ZS",
+      "geo_code": "n=193",
+      "year_min": 2000,
+      "year_max": 2025,
+      "n_years": 26,
+      "n_obs": 5624,
+      "n_economies": 193,
+      "missingness_notes": "iso3_countries_only",
+      "sample_geos": "ABW,AFG,AGO,ALB,AND,ARG,ARM,ATG,AUS,AUT,AZE,BDI"
+    },
+    {
+      "source_id": "wb_wdi",
+      "indicator_code": "FP.CPI.TOTL",
+      "geo_code": "n=192",
+      "year_min": 2000,
+      "year_max": 2025,
+      "n_years": 26,
+      "n_obs": 4721,
+      "n_economies": 192,
+      "missingness_notes": "iso3_countries_only",
+      "sample_geos": "ABW,AFG,AGO,ALB,ARE,ARM,ATG,AUS,AUT,AZE,BDI,BEL"
+    },
+    {
+      "source_id": "wb_wdi",
+      "indicator_code": "FP.CPI.TOTL.ZG",
+      "geo_code": "n=193",
+      "year_min": 2000,
+      "year_max": 2025,
+      "n_years": 26,
+      "n_obs": 5944,
+      "n_economies": 193,
+      "missingness_notes": "iso3_countries_only",
+      "sample_geos": "ABW,AFG,AGO,ALB,ARE,ARG,ARM,ATG,AUS,AUT,AZE,BDI"
+    },
+    {
+      "source_id": "wb_wdi",
+      "indicator_code": "GC.TAX.TOTL.GD.ZS",
+      "geo_code": "n=155",
+      "year_min": 2000,
+      "year_max": 2024,
+      "n_years": 25,
+      "n_obs": 3715,
+      "n_economies": 155,
+      "missingness_notes": "iso3_countries_only",
+      "sample_geos": "AFG,AGO,ALB,AND,ARE,ARG,ARM,AUS,AUT,AZE,BDI,BEL"
+    },
+    {
+      "source_id": "wb_wdi",
+      "indicator_code": "NE.CON.PRVT.PC.KD",
+      "geo_code": "n=180",
+      "year_min": 2000,
+      "year_max": 2025,
+      "n_years": 26,
+      "n_obs": 5160,
+      "n_economies": 180,
+      "missingness_notes": "iso3_countries_only",
+      "sample_geos": "ABW,AGO,ALB,ARE,ARG,ARM,ASM,AUS,AUT,AZE,BDI,BEL"
+    },
+    {
+      "source_id": "wb_wdi",
+      "indicator_code": "NY.ADJ.NNTY.PC.CD",
+      "geo_code": "n=184",
+      "year_min": 2000,
+      "year_max": 2021,
+      "n_years": 22,
+      "n_obs": 4899,
+      "n_economies": 184,
+      "missingness_notes": "iso3_countries_only",
+      "sample_geos": "ABW,AFG,AGO,ALB,ARE,ARG,ARM,AUS,AUT,AZE,BDI,BEL"
+    },
+    {
+      "source_id": "wb_wdi",
+      "indicator_code": "NY.ADJ.NNTY.PC.KD",
+      "geo_code": "n=179",
+      "year_min": 2000,
+      "year_max": 2021,
+      "n_years": 22,
+      "n_obs": 3799,
+      "n_economies": 179,
+      "missingness_notes": "iso3_countries_only",
+      "sample_geos": "ABW,AFG,AGO,ALB,ARE,ARG,ARM,AUS,AUT,AZE,BDI,BEL"
+    },
+    {
+      "source_id": "wb_wdi",
+      "indicator_code": "NY.GDP.PCAP.KD.ZG",
+      "geo_code": "n=214",
+      "year_min": 2000,
+      "year_max": 2025,
+      "n_years": 26,
+      "n_obs": 6602,
+      "n_economies": 214,
+      "missingness_notes": "iso3_countries_only",
+      "sample_geos": "ABW,AFG,AGO,ALB,AND,ARE,ARG,ARM,ASM,ATG,AUS,AUT"
+    },
+    {
+      "source_id": "wb_wdi",
+      "indicator_code": "NY.GDP.PCAP.PP.KD",
+      "geo_code": "n=199",
+      "year_min": 2000,
+      "year_max": 2025,
+      "n_years": 26,
+      "n_obs": 6349,
+      "n_economies": 199,
+      "missingness_notes": "iso3_countries_only",
+      "sample_geos": "ABW,AFG,AGO,ALB,AND,ARE,ARG,ARM,ATG,AUS,AUT,AZE"
+    },
+    {
+      "source_id": "wb_wdi",
+      "indicator_code": "NY.GNS.ICTR.ZS",
+      "geo_code": "n=178",
+      "year_min": 2000,
+      "year_max": 2025,
+      "n_years": 26,
+      "n_obs": 4905,
+      "n_economies": 178,
+      "missingness_notes": "iso3_countries_only",
+      "sample_geos": "ABW,AFG,AGO,ALB,ARE,ARG,ARM,AUS,AUT,AZE,BDI,BEL"
+    },
+    {
+      "source_id": "wb_wdi",
+      "indicator_code": "PA.NUS.PPP",
+      "geo_code": "n=205",
+      "year_min": 2000,
+      "year_max": 2025,
+      "n_years": 26,
+      "n_obs": 5153,
+      "n_economies": 205,
+      "missingness_notes": "iso3_countries_only",
+      "sample_geos": "ABW,AFG,AGO,ALB,AND,ARE,ARG,ARM,ATG,AUS,AUT,AZE"
+    },
+    {
+      "source_id": "wb_wdi",
+      "indicator_code": "SH.XPD.CHEX.PC.CD",
+      "geo_code": "n=193",
+      "year_min": 2000,
+      "year_max": 2024,
+      "n_years": 25,
+      "n_obs": 5713,
+      "n_economies": 193,
+      "missingness_notes": "iso3_countries_only",
+      "sample_geos": "AFG,AGO,ALB,AND,ARE,ARG,ARM,ATG,AUS,AUT,AZE,BDI"
+    },
+    {
+      "source_id": "wb_wdi",
+      "indicator_code": "SI.DST.05TH.20",
+      "geo_code": "n=168",
+      "year_min": 2000,
+      "year_max": 2025,
+      "n_years": 26,
+      "n_obs": 1866,
+      "n_economies": 168,
+      "missingness_notes": "iso3_countries_only",
+      "sample_geos": "AGO,ALB,ARE,ARG,ARM,AUS,AUT,AZE,BDI,BEL,BEN,BFA"
+    },
+    {
+      "source_id": "wb_wdi",
+      "indicator_code": "SI.DST.10TH.10",
+      "geo_code": "n=168",
+      "year_min": 2000,
+      "year_max": 2025,
+      "n_years": 26,
+      "n_obs": 1866,
+      "n_economies": 168,
+      "missingness_notes": "iso3_countries_only",
+      "sample_geos": "AGO,ALB,ARE,ARG,ARM,AUS,AUT,AZE,BDI,BEL,BEN,BFA"
+    },
+    {
+      "source_id": "wb_wdi",
+      "indicator_code": "SI.DST.FRST.20",
+      "geo_code": "n=168",
+      "year_min": 2000,
+      "year_max": 2025,
+      "n_years": 26,
+      "n_obs": 1866,
+      "n_economies": 168,
+      "missingness_notes": "iso3_countries_only",
+      "sample_geos": "AGO,ALB,ARE,ARG,ARM,AUS,AUT,AZE,BDI,BEL,BEN,BFA"
+    },
+    {
+      "source_id": "wb_wdi",
+      "indicator_code": "SI.POV.DDAY",
+      "geo_code": "n=168",
+      "year_min": 2000,
+      "year_max": 2025,
+      "n_years": 26,
+      "n_obs": 2220,
+      "n_economies": 168,
+      "missingness_notes": "iso3_countries_only",
+      "sample_geos": "AGO,ALB,ARE,ARG,ARM,AUS,AUT,AZE,BDI,BEL,BEN,BFA"
+    },
+    {
+      "source_id": "wb_wdi",
+      "indicator_code": "SI.POV.GINI",
+      "geo_code": "n=168",
+      "year_min": 2000,
+      "year_max": 2025,
+      "n_years": 26,
+      "n_obs": 1866,
+      "n_economies": 168,
+      "missingness_notes": "iso3_countries_only",
+      "sample_geos": "AGO,ALB,ARE,ARG,ARM,AUS,AUT,AZE,BDI,BEL,BEN,BFA"
+    },
+    {
+      "source_id": "wb_wdi",
+      "indicator_code": "SI.POV.LMIC",
+      "geo_code": "n=168",
+      "year_min": 2000,
+      "year_max": 2025,
+      "n_years": 26,
+      "n_obs": 2220,
+      "n_economies": 168,
+      "missingness_notes": "iso3_countries_only",
+      "sample_geos": "AGO,ALB,ARE,ARG,ARM,AUS,AUT,AZE,BDI,BEL,BEN,BFA"
+    },
+    {
+      "source_id": "wb_wdi",
+      "indicator_code": "SI.POV.UMIC",
+      "geo_code": "n=168",
+      "year_min": 2000,
+      "year_max": 2025,
+      "n_years": 26,
+      "n_obs": 2220,
+      "n_economies": 168,
+      "missingness_notes": "iso3_countries_only",
+      "sample_geos": "AGO,ALB,ARE,ARG,ARM,AUS,AUT,AZE,BDI,BEL,BEN,BFA"
+    },
+    {
+      "source_id": "wb_wdi",
+      "indicator_code": "SI.SPR.PCAP.ZG",
+      "geo_code": "n=123",
+      "year_min": 2010,
+      "year_max": 2025,
+      "n_years": 16,
+      "n_obs": 123,
+      "n_economies": 123,
+      "missingness_notes": "iso3_countries_only",
+      "sample_geos": "ALB,ARG,ARM,AUS,AUT,BEL,BEN,BFA,BGD,BGR,BIH,BLR"
+    },
+    {
+      "source_id": "wb_wdi",
+      "indicator_code": "SL.EMP.TOTL.SP.ZS",
+      "geo_code": "n=187",
+      "year_min": 2000,
+      "year_max": 2025,
+      "n_years": 26,
+      "n_obs": 6096,
+      "n_economies": 187,
+      "missingness_notes": "iso3_countries_only",
+      "sample_geos": "AFG,AGO,ALB,ARE,ARG,ARM,AUS,AUT,AZE,BDI,BEL,BEN"
+    },
+    {
+      "source_id": "wb_wdi",
+      "indicator_code": "SL.EMP.VULN.ZS",
+      "geo_code": "n=187",
+      "year_min": 2000,
+      "year_max": 2025,
+      "n_years": 26,
+      "n_obs": 6096,
+      "n_economies": 187,
+      "missingness_notes": "iso3_countries_only",
+      "sample_geos": "AFG,AGO,ALB,ARE,ARG,ARM,AUS,AUT,AZE,BDI,BEL,BEN"
+    },
+    {
+      "source_id": "wb_wdi",
+      "indicator_code": "SL.EMP.WORK.ZS",
+      "geo_code": "n=187",
+      "year_min": 2000,
+      "year_max": 2025,
+      "n_years": 26,
+      "n_obs": 6096,
+      "n_economies": 187,
+      "missingness_notes": "iso3_countries_only",
+      "sample_geos": "AFG,AGO,ALB,ARE,ARG,ARM,AUS,AUT,AZE,BDI,BEL,BEN"
+    },
+    {
+      "source_id": "wb_wdi",
+      "indicator_code": "SL.GDP.PCAP.EM.KD",
+      "geo_code": "n=177",
+      "year_min": 2000,
+      "year_max": 2025,
+      "n_years": 26,
+      "n_obs": 5814,
+      "n_economies": 177,
+      "missingness_notes": "iso3_countries_only",
+      "sample_geos": "AFG,AGO,ALB,ARE,ARG,ARM,AUS,AUT,AZE,BDI,BEL,BEN"
+    },
+    {
+      "source_id": "wb_wdi",
+      "indicator_code": "SL.TLF.CACT.ZS",
+      "geo_code": "n=187",
+      "year_min": 2000,
+      "year_max": 2025,
+      "n_years": 26,
+      "n_obs": 6096,
+      "n_economies": 187,
+      "missingness_notes": "iso3_countries_only",
+      "sample_geos": "AFG,AGO,ALB,ARE,ARG,ARM,AUS,AUT,AZE,BDI,BEL,BEN"
+    },
+    {
+      "source_id": "wb_wdi",
+      "indicator_code": "SL.TLF.PART.ZS",
+      "geo_code": "n=166",
+      "year_min": 2000,
+      "year_max": 2025,
+      "n_years": 26,
+      "n_obs": 2438,
+      "n_economies": 166,
+      "missingness_notes": "iso3_countries_only",
+      "sample_geos": "AFG,AGO,ALB,ARE,ARG,ARM,ATG,AUS,AUT,BDI,BEL,BEN"
+    },
+    {
+      "source_id": "wb_wdi",
+      "indicator_code": "SL.UEM.TOTL.ZS",
+      "geo_code": "n=187",
+      "year_min": 2000,
+      "year_max": 2025,
+      "n_years": 26,
+      "n_obs": 6096,
+      "n_economies": 187,
+      "missingness_notes": "iso3_countries_only",
+      "sample_geos": "AFG,AGO,ALB,ARE,ARG,ARM,AUS,AUT,AZE,BDI,BEL,BEN"
+    },
+    {
+      "source_id": "wb_wdi",
+      "indicator_code": "SP.POP.TOTL",
+      "geo_code": "n=217",
+      "year_min": 2000,
+      "year_max": 2025,
+      "n_years": 26,
+      "n_obs": 6890,
+      "n_economies": 217,
+      "missingness_notes": "iso3_countries_only",
+      "sample_geos": "ABW,AFG,AGO,ALB,AND,ARE,ARG,ARM,ASM,ATG,AUS,AUT"
+    }
+  ],
+  "variable_class_counts": {
+    "proxy_only": 23,
+    "direct_input_with_caveats": 18,
+    "not_downloaded_in_p0_but_survey_verified": 12,
+    "proxy_only_do_not_treat_as_disposable_income": 3,
+    "p1_liability_proxy_not_in_p0": 3,
+    "p2_fragile_china_only": 1,
+    "p1_direct_candidate_not_in_p0": 1
+  }
+}

@@ -1,57 +1,54 @@
 source_id,indicator_code,geo_code,year_min,year_max,n_years,n_obs,missingness_notes
-wb_wdi,BX.TRF.PWKR.DT.GD.ZS,n=241,2000,2025,26,5624,parquet=BX_TRF_PWKR_DT_GD_ZS.parquet
-wb_wdi,FP.CPI.TOTL,n=192,2000,2025,26,4721,parquet=FP_CPI_TOTL.parquet
-wb_wdi,FP.CPI.TOTL.ZG,n=241,2000,2025,26,5944,parquet=FP_CPI_TOTL_ZG.parquet
-wb_wdi,GC.TAX.TOTL.GD.ZS,n=192,2000,2024,25,3715,parquet=GC_TAX_TOTL_GD_ZS.parquet
-wb_wdi,NE.CON.PRVT.PC.KD,n=223,2000,2025,26,5160,parquet=NE_CON_PRVT_PC_KD.parquet
-wb_wdi,NY.ADJ.NNTY.PC.CD,n=232,2000,2021,22,4899,parquet=NY_ADJ_NNTY_PC_CD.parquet
-wb_wdi,NY.ADJ.NNTY.PC.KD,n=227,2000,2021,22,3799,parquet=NY_ADJ_NNTY_PC_KD.parquet
-wb_wdi,NY.GDP.PCAP.KD.ZG,n=262,2000,2025,26,6602,parquet=NY_GDP_PCAP_KD_ZG.parquet
-wb_wdi,NY.GDP.PCAP.PP.KD,n=247,2000,2025,26,6349,parquet=NY_GDP_PCAP_PP_KD.parquet
-wb_wdi,NY.GNS.ICTR.ZS,n=221,2000,2025,26,4905,parquet=NY_GNS_ICTR_ZS.parquet
-wb_wdi,PA.NUS.PPP,n=205,2000,2025,26,5153,parquet=PA_NUS_PPP.parquet
-wb_wdi,SH.XPD.CHEX.PC.CD,n=241,2000,2024,25,5713,parquet=SH_XPD_CHEX_PC_CD.parquet
-wb_wdi,SI.DST.05TH.20,n=168,2000,2025,26,1866,parquet=SI_DST_05TH_20.parquet
-wb_wdi,SI.DST.10TH.10,n=168,2000,2025,26,1866,parquet=SI_DST_10TH_10.parquet
-wb_wdi,SI.DST.FRST.20,n=168,2000,2025,26,1866,parquet=SI_DST_FRST_20.parquet
-wb_wdi,SI.POV.DDAY,n=183,2000,2025,26,2220,parquet=SI_POV_DDAY.parquet
-wb_wdi,SI.POV.GINI,n=168,2000,2025,26,1866,parquet=SI_POV_GINI.parquet
-wb_wdi,SI.POV.LMIC,n=183,2000,2025,26,2220,parquet=SI_POV_LMIC.parquet
-wb_wdi,SI.POV.UMIC,n=183,2000,2025,26,2220,parquet=SI_POV_UMIC.parquet
-wb_wdi,SI.SPR.PCAP.ZG,n=123,2010,2025,16,123,parquet=SI_SPR_PCAP_ZG.parquet
-wb_wdi,SL.EMP.TOTL.SP.ZS,n=235,2000,2025,26,6096,parquet=SL_EMP_TOTL_SP_ZS.parquet
-wb_wdi,SL.EMP.VULN.ZS,n=235,2000,2025,26,6096,parquet=SL_EMP_VULN_ZS.parquet
-wb_wdi,SL.EMP.WORK.ZS,n=235,2000,2025,26,6096,parquet=SL_EMP_WORK_ZS.parquet
-wb_wdi,SL.GDP.PCAP.EM.KD,n=225,2000,2025,26,5814,parquet=SL_GDP_PCAP_EM_KD.parquet
-wb_wdi,SL.TLF.CACT.ZS,n=235,2000,2025,26,6096,parquet=SL_TLF_CACT_ZS.parquet
-wb_wdi,SL.TLF.PART.ZS,n=191,2000,2025,26,2438,parquet=SL_TLF_PART_ZS.parquet
-wb_wdi,SL.UEM.TOTL.ZS,n=235,2000,2025,26,6096,parquet=SL_UEM_TOTL_ZS.parquet
-wb_wdi,SP.POP.TOTL,n=265,2000,2025,26,6890,parquet=SP_POP_TOTL.parquet
-wb_wdi,FP.CPI.TOTL,n=175,2024,2025,2,344,parquet=smoke_FP_CPI_TOTL.parquet
-ilostat,CPI_XCPI_COI_RT,n=198,2000,2025,26,41752,parquet=CPI_XCPI_COI_RT_A.parquet
-ilostat,EAR_EHRA_SEX_NB,n=107,2000,2025,26,2727,parquet=EAR_EHRA_SEX_NB_A.parquet
-ilostat,EAR_EHRM_SEX_NB,n=107,2000,2025,26,2718,parquet=EAR_EHRM_SEX_NB_A.parquet
-ilostat,EAR_EMTA_SEX_NB,n=158,2000,2025,26,5100,parquet=EAR_EMTA_SEX_NB_A.parquet
-ilostat,EAR_EMTM_SEX_NB,n=151,2000,2025,26,4987,parquet=EAR_EMTM_SEX_NB_A.parquet
-ilostat,EAR_INEE_NOC_NB,n=175,2000,2026,27,3643,parquet=EAR_INEE_NOC_NB_A.parquet
-ilostat,EAR_XTLP_SEX_RT,n=138,2000,2025,26,4399,parquet=EAR_XTLP_SEX_RT_A.parquet
-ilostat,EMP_2EMP_SEX_ECO_NB,n=270,2000,2026,27,738888,parquet=EMP_2EMP_SEX_ECO_NB_A.parquet
-ilostat,EMP_2WAP_SEX_AGE_RT,n=270,2000,2026,27,65196,parquet=EMP_2WAP_SEX_AGE_RT_A.parquet
-ilostat,EMP_TEMP_SEX_HOW_NB,n=180,2000,2025,26,53350,parquet=EMP_TEMP_SEX_HOW_NB_A.parquet
-ilostat,HOW_2TOT_SEX_NB,n=276,2005,2026,22,18159,parquet=HOW_2TOT_SEX_NB_A.parquet
-ilostat,HOW_TEMP_SEX_NB,n=248,2000,2026,27,11496,parquet=HOW_TEMP_SEX_NB_A.parquet
-ilostat,SDG_0111_SEX_AGE_RT,n=200,2000,2025,26,43545,parquet=SDG_0111_SEX_AGE_RT_A.parquet
-ilostat,SDG_0131_SEX_SOC_RT,n=303,2000,2025,26,36286,parquet=SDG_0131_SEX_SOC_RT_A.parquet
-ilostat,SDG_0851_SEX_OCU_NB,n=137,2000,2025,26,46399,parquet=SDG_0851_SEX_OCU_NB_A.parquet
-ilostat,SDG_0852_SEX_AGE_RT,n=302,2000,2026,27,47478,parquet=SDG_0852_SEX_AGE_RT_A.parquet
-ilostat,UNE_DEAP_SEX_AGE_RT,n=303,2000,2026,27,237344,parquet=UNE_DEAP_SEX_AGE_RT_A.parquet
-ilostat,EMP_2EMP_SEX_ECO_NB,n=17,2024,2026,3,5000,parquet=smoke_EMP_2EMP_SEX_ECO_NB_A.parquet
-oecd_de,DSD_AN_HOUSE_PRICES@DF_HOUSE_PRICES,n=51,2000,2026,27,35603,parquet=DSD_AN_HOUSE_PRICES_DF_HOUSE_PRICES_house_prices_analytical.parquet
-oecd_de,DSD_EARNINGS@AV_AN_WAGE,n=39,2000,2025,26,1003,parquet=DSD_EARNINGS_AV_AN_WAGE_avg_annual_wages_usd_ppp_const.parquet
-oecd_de,DSD_EARNINGS@DEC_I,n=50,2000,2025,26,7704,parquet=DSD_EARNINGS_DEC_I_earnings_decile_ratios.parquet
-oecd_de,DSD_EARNINGS@GENDER_WAGE_GAP,n=50,2000,2025,26,3132,parquet=DSD_EARNINGS_GENDER_WAGE_GAP_gender_wage_gap.parquet
-oecd_de,DSD_EARNINGS@MIN2AVE,n=33,2000,2025,26,1559,parquet=DSD_EARNINGS_MIN2AVE_min_to_average_wages.parquet
-oecd_de,DSD_EARNINGS@RMW,n=36,2000,2025,26,3684,parquet=DSD_EARNINGS_RMW_real_minimum_wages.parquet
-oecd_de,DSD_EGDNA_INC_HHT@DF_INC_HHT,n=18,2000,2023,24,50035,parquet=DSD_EGDNA_INC_HHT_DF_INC_HHT_hh_income_by_hh_type.parquet
-oecd_de,DSD_NAAG@DF_NAAG_V,n=46,2000,2025,26,19310,parquet=DSD_NAAG_DF_NAAG_V_naag_households_chapter.parquet
-oecd_de,DSD_EARNINGS@AV_AN_WAGE,n=1,2020,2022,3,3,parquet=smoke_AV_AN_WAGE_AUS.parquet
+ilostat,CPI_XCPI_COI_RT,n=198,2000,2025,26,41752,"source_native_geo_codes; n_economies=198; sample=ABW,AFG,AGO,AIA,ALB,ARE,ARG,ARM,ATG,AUS,AUT,AZE"
+ilostat,EAR_EHRA_SEX_NB,n=107,2000,2025,26,2727,"source_native_geo_codes; n_economies=107; sample=AFG,AGO,ARG,ARM,ATG,BDI,BEN,BFA,BGD,BHS,BIH,BLZ"
+ilostat,EAR_EHRM_SEX_NB,n=107,2000,2025,26,2718,"source_native_geo_codes; n_economies=107; sample=AFG,AGO,ARG,ARM,ATG,BDI,BEN,BFA,BGD,BHS,BIH,BLZ"
+ilostat,EAR_EMTA_SEX_NB,n=158,2000,2025,26,5100,"source_native_geo_codes; n_economies=158; sample=AFG,AGO,ARG,ARM,ATG,AUS,AUT,AZE,BDI,BEL,BEN,BFA"
+ilostat,EAR_EMTM_SEX_NB,n=151,2000,2025,26,4987,"source_native_geo_codes; n_economies=151; sample=AFG,AGO,ARG,ARM,ATG,AUS,AUT,BDI,BEL,BEN,BFA,BGD"
+ilostat,EAR_INEE_NOC_NB,n=175,2000,2026,27,3643,"source_native_geo_codes; n_economies=175; sample=AFG,AGO,ALB,AND,ARG,ARM,ATG,AUS,AZE,BDI,BEL,BEN"
+ilostat,EAR_XTLP_SEX_RT,n=138,2000,2025,26,4399,"source_native_geo_codes; n_economies=138; sample=AFG,AGO,ARG,ARM,ATG,AUS,AUT,AZE,BDI,BEL,BEN,BFA"
+ilostat,EMP_2EMP_SEX_ECO_NB,n=270,2000,2026,27,738888,"source_native_geo_codes; n_economies=270; sample=AFG,AGO,ALB,ARE,ARG,ARM,AUS,AUT,AZE,BDI,BEL,BEN"
+ilostat,EMP_2WAP_SEX_AGE_RT,n=270,2000,2026,27,65196,"source_native_geo_codes; n_economies=270; sample=AFG,AGO,ALB,ARE,ARG,ARM,AUS,AUT,AZE,BDI,BEL,BEN"
+ilostat,EMP_TEMP_SEX_HOW_NB,n=180,2000,2025,26,53350,"source_native_geo_codes; n_economies=180; sample=AFG,AGO,ALB,ARE,ARG,ARM,ATG,AUS,AUT,AZE,BDI,BEL"
+ilostat,HOW_2TOT_SEX_NB,n=276,2005,2026,22,18159,"source_native_geo_codes; n_economies=276; sample=AFG,AGO,ALB,ARE,ARG,ARM,AUS,AUT,AZE,BDI,BEL,BEN"
+ilostat,HOW_TEMP_SEX_NB,n=248,2000,2026,27,11496,"source_native_geo_codes; n_economies=248; sample=AFG,AGO,ALB,ARE,ARG,ARM,ATG,AUT,BDI,BEL,BEN,BFA"
+ilostat,SDG_0111_SEX_AGE_RT,n=200,2000,2025,26,43545,"source_native_geo_codes; n_economies=200; sample=AFG,AGO,ALB,ARG,ARM,AZE,BDI,BEN,BFA,BGD,BHS,BIH"
+ilostat,SDG_0131_SEX_SOC_RT,n=303,2000,2025,26,36286,"source_native_geo_codes; n_economies=303; sample=ABW,AFG,AGO,AIA,ALB,AND,ARE,ARG,ARM,ATG,AUS,AUT"
+ilostat,SDG_0851_SEX_OCU_NB,n=137,2000,2025,26,46399,"source_native_geo_codes; n_economies=137; sample=AFG,AGO,ALB,ARG,ARM,AUT,BDI,BEL,BFA,BGD,BGR,BHS"
+ilostat,SDG_0852_SEX_AGE_RT,n=302,2000,2026,27,47478,"source_native_geo_codes; n_economies=302; sample=ABW,AFG,AGO,AIA,ALB,ANT,ARE,ARG,ARM,ASM,ATG,AUS"
+ilostat,UNE_DEAP_SEX_AGE_RT,n=303,2000,2026,27,237344,"source_native_geo_codes; n_economies=303; sample=ABW,AFG,AGO,AIA,ALB,ANT,ARE,ARG,ARM,ASM,ATG,AUS"
+oecd_de,DSD_AN_HOUSE_PRICES@DF_HOUSE_PRICES,n=51,2000,2026,27,35603,"source_native_geo_codes; n_economies=51; sample=AUS,AUT,BEL,BGR,BRA,CAN,CHE,CHL,CHN,COL,CRI,CZE"
+oecd_de,DSD_EARNINGS@AV_AN_WAGE,n=39,2000,2025,26,1003,"source_native_geo_codes; n_economies=39; sample=AUS,AUT,BEL,CAN,CHE,CHL,COL,CRI,CZE,DEU,DNK,ESP"
+oecd_de,DSD_EARNINGS@DEC_I,n=50,2000,2025,26,7704,"source_native_geo_codes; n_economies=50; sample=ARG,AUS,AUT,BEL,BGR,BRA,CAN,CHE,CHL,COL,CRI,CYP"
+oecd_de,DSD_EARNINGS@GENDER_WAGE_GAP,n=50,2000,2025,26,3132,"source_native_geo_codes; n_economies=50; sample=ARG,AUS,AUT,BEL,BGR,BRA,CAN,CHE,CHL,COL,CRI,CYP"
+oecd_de,DSD_EARNINGS@MIN2AVE,n=33,2000,2025,26,1559,"source_native_geo_codes; n_economies=33; sample=AUS,BEL,BGR,CAN,CHL,COL,CRI,CZE,DEU,ESP,EST,FRA"
+oecd_de,DSD_EARNINGS@RMW,n=36,2000,2025,26,3684,"source_native_geo_codes; n_economies=36; sample=AUS,BEL,BGR,BRA,CAN,CHL,COL,CRI,CZE,DEU,ESP,EST"
+oecd_de,DSD_EGDNA_INC_HHT@DF_INC_HHT,n=18,2000,2023,24,50035,"source_native_geo_codes; n_economies=18; sample=AUS,BEL,CAN,CRI,CZE,FRA,GBR,IRL,ISR,ITA,KOR,MEX"
+oecd_de,DSD_NAAG@DF_NAAG_V,n=46,2000,2025,26,19310,"source_native_geo_codes; n_economies=46; sample=AUS,AUT,BEL,BRA,CAN,CHE,CHL,CHN,COL,CRI,CZE,DEU"
+wb_wdi,BX.TRF.PWKR.DT.GD.ZS,n=193,2000,2025,26,5624,"iso3_countries_only; n_economies=193; sample=ABW,AFG,AGO,ALB,AND,ARG,ARM,ATG,AUS,AUT,AZE,BDI"
+wb_wdi,FP.CPI.TOTL,n=192,2000,2025,26,4721,"iso3_countries_only; n_economies=192; sample=ABW,AFG,AGO,ALB,ARE,ARM,ATG,AUS,AUT,AZE,BDI,BEL"
+wb_wdi,FP.CPI.TOTL.ZG,n=193,2000,2025,26,5944,"iso3_countries_only; n_economies=193; sample=ABW,AFG,AGO,ALB,ARE,ARG,ARM,ATG,AUS,AUT,AZE,BDI"
+wb_wdi,GC.TAX.TOTL.GD.ZS,n=155,2000,2024,25,3715,"iso3_countries_only; n_economies=155; sample=AFG,AGO,ALB,AND,ARE,ARG,ARM,AUS,AUT,AZE,BDI,BEL"
+wb_wdi,NE.CON.PRVT.PC.KD,n=180,2000,2025,26,5160,"iso3_countries_only; n_economies=180; sample=ABW,AGO,ALB,ARE,ARG,ARM,ASM,AUS,AUT,AZE,BDI,BEL"
+wb_wdi,NY.ADJ.NNTY.PC.CD,n=184,2000,2021,22,4899,"iso3_countries_only; n_economies=184; sample=ABW,AFG,AGO,ALB,ARE,ARG,ARM,AUS,AUT,AZE,BDI,BEL"
+wb_wdi,NY.ADJ.NNTY.PC.KD,n=179,2000,2021,22,3799,"iso3_countries_only; n_economies=179; sample=ABW,AFG,AGO,ALB,ARE,ARG,ARM,AUS,AUT,AZE,BDI,BEL"
+wb_wdi,NY.GDP.PCAP.KD.ZG,n=214,2000,2025,26,6602,"iso3_countries_only; n_economies=214; sample=ABW,AFG,AGO,ALB,AND,ARE,ARG,ARM,ASM,ATG,AUS,AUT"
+wb_wdi,NY.GDP.PCAP.PP.KD,n=199,2000,2025,26,6349,"iso3_countries_only; n_economies=199; sample=ABW,AFG,AGO,ALB,AND,ARE,ARG,ARM,ATG,AUS,AUT,AZE"
+wb_wdi,NY.GNS.ICTR.ZS,n=178,2000,2025,26,4905,"iso3_countries_only; n_economies=178; sample=ABW,AFG,AGO,ALB,ARE,ARG,ARM,AUS,AUT,AZE,BDI,BEL"
+wb_wdi,PA.NUS.PPP,n=205,2000,2025,26,5153,"iso3_countries_only; n_economies=205; sample=ABW,AFG,AGO,ALB,AND,ARE,ARG,ARM,ATG,AUS,AUT,AZE"
+wb_wdi,SH.XPD.CHEX.PC.CD,n=193,2000,2024,25,5713,"iso3_countries_only; n_economies=193; sample=AFG,AGO,ALB,AND,ARE,ARG,ARM,ATG,AUS,AUT,AZE,BDI"
+wb_wdi,SI.DST.05TH.20,n=168,2000,2025,26,1866,"iso3_countries_only; n_economies=168; sample=AGO,ALB,ARE,ARG,ARM,AUS,AUT,AZE,BDI,BEL,BEN,BFA"
+wb_wdi,SI.DST.10TH.10,n=168,2000,2025,26,1866,"iso3_countries_only; n_economies=168; sample=AGO,ALB,ARE,ARG,ARM,AUS,AUT,AZE,BDI,BEL,BEN,BFA"
+wb_wdi,SI.DST.FRST.20,n=168,2000,2025,26,1866,"iso3_countries_only; n_economies=168; sample=AGO,ALB,ARE,ARG,ARM,AUS,AUT,AZE,BDI,BEL,BEN,BFA"
+wb_wdi,SI.POV.DDAY,n=168,2000,2025,26,2220,"iso3_countries_only; n_economies=168; sample=AGO,ALB,ARE,ARG,ARM,AUS,AUT,AZE,BDI,BEL,BEN,BFA"
+wb_wdi,SI.POV.GINI,n=168,2000,2025,26,1866,"iso3_countries_only; n_economies=168; sample=AGO,ALB,ARE,ARG,ARM,AUS,AUT,AZE,BDI,BEL,BEN,BFA"
+wb_wdi,SI.POV.LMIC,n=168,2000,2025,26,2220,"iso3_countries_only; n_economies=168; sample=AGO,ALB,ARE,ARG,ARM,AUS,AUT,AZE,BDI,BEL,BEN,BFA"
+wb_wdi,SI.POV.UMIC,n=168,2000,2025,26,2220,"iso3_countries_only; n_economies=168; sample=AGO,ALB,ARE,ARG,ARM,AUS,AUT,AZE,BDI,BEL,BEN,BFA"
+wb_wdi,SI.SPR.PCAP.ZG,n=123,2010,2025,16,123,"iso3_countries_only; n_economies=123; sample=ALB,ARG,ARM,AUS,AUT,BEL,BEN,BFA,BGD,BGR,BIH,BLR"
+wb_wdi,SL.EMP.TOTL.SP.ZS,n=187,2000,2025,26,6096,"iso3_countries_only; n_economies=187; sample=AFG,AGO,ALB,ARE,ARG,ARM,AUS,AUT,AZE,BDI,BEL,BEN"
+wb_wdi,SL.EMP.VULN.ZS,n=187,2000,2025,26,6096,"iso3_countries_only; n_economies=187; sample=AFG,AGO,ALB,ARE,ARG,ARM,AUS,AUT,AZE,BDI,BEL,BEN"
+wb_wdi,SL.EMP.WORK.ZS,n=187,2000,2025,26,6096,"iso3_countries_only; n_economies=187; sample=AFG,AGO,ALB,ARE,ARG,ARM,AUS,AUT,AZE,BDI,BEL,BEN"
+wb_wdi,SL.GDP.PCAP.EM.KD,n=177,2000,2025,26,5814,"iso3_countries_only; n_economies=177; sample=AFG,AGO,ALB,ARE,ARG,ARM,AUS,AUT,AZE,BDI,BEL,BEN"
+wb_wdi,SL.TLF.CACT.ZS,n=187,2000,2025,26,6096,"iso3_countries_only; n_economies=187; sample=AFG,AGO,ALB,ARE,ARG,ARM,AUS,AUT,AZE,BDI,BEL,BEN"
+wb_wdi,SL.TLF.PART.ZS,n=166,2000,2025,26,2438,"iso3_countries_only; n_economies=166; sample=AFG,AGO,ALB,ARE,ARG,ARM,ATG,AUS,AUT,BDI,BEL,BEN"
+wb_wdi,SL.UEM.TOTL.ZS,n=187,2000,2025,26,6096,"iso3_countries_only; n_economies=187; sample=AFG,AGO,ALB,ARE,ARG,ARM,AUS,AUT,AZE,BDI,BEL,BEN"
+wb_wdi,SP.POP.TOTL,n=217,2000,2025,26,6890,"iso3_countries_only; n_economies=217; sample=ABW,AFG,AGO,ALB,AND,ARE,ARG,ARM,ASM,ATG,AUS,AUT"

@@ -150,12 +150,15 @@ Distinguish household totals vs per capita, mean vs median, nominal vs real, pre
 
 Selective P0 downloads for HEFI candidates are implemented via `scripts/run_p0_download.py`. See [`docs/p0-data-collection.md`](docs/p0-data-collection.md) for coverage, OECD flow list, and the large-file gitignore strategy.
 
-## Next steps (after P0)
+## Availability report (Phase 1 stop)
 
-1. Expand OECD flows only as needed (stay under 60 data downloads/hour; use cache).
-2. Optional one-shot `WDI_CSV.zip` full refresh if selective API gaps appear.
-3. Populate remaining quality notes; produce `data_availability_report.md`.
-4. Stop for Phase 1 — no website / no composite index yet.
+See [`docs/data_availability_report.md`](docs/data_availability_report.md) for coverage analysis answering the task-book availability questions. Regenerate tables with:
+
+```bash
+PYTHONPATH=src python scripts/analyze_p0_coverage.py
+```
+
+**Phase 1 stops here** — no website and no HEFI composite index until the next stage is confirmed.
 
 ## License / attribution
 

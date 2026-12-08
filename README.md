@@ -186,7 +186,7 @@ python -m hefi compute-composite-trial
 # or: PYTHONPATH=src python scripts/run_composite_trial.py
 ```
 
-Deliverables: `data/deliverables/composite_trial_*.csv` + `composite_trial_summary.json`. Full country–year parquet under `data/parquet/hefi_composite_trial/` (gitignored).
+Deliverables: `data/deliverables/composite_trial_*.csv` (incl. `composite_trial_ranking_100.csv` 百分制) + `composite_trial_summary.json`. Full country–year parquet under `data/parquet/hefi_composite_trial/` (gitignored). Display scores use within-year min–max of the equal-weight z-mean onto **0–100** among all-5 countries (order-preserving).
 
 ## License / attribution
 

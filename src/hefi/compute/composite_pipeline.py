@@ -11,8 +11,10 @@ import numpy as np
 import pandas as pd
 
 from hefi.compute.composite import (
+    COMPOSITE_DISPLAY_FORMULA_ID,
     COMPOSITE_FORMULA_ID,
     COMPOSITE_LABEL,
+    PERCENT_SCALE_NOTE,
     assemble_composite,
     formula_catalog_for_composite,
     latest_all5_snapshot,
@@ -72,8 +74,18 @@ KEEP_COLS = [
     "missing_dims",
     "proxy_dims",
     "hefi_all5",
+    "hefi_all5_100",
     "hefi_available",
+    "hefi_available_100",
+    "d1_100",
+    "d2_100",
+    "d3_100",
+    "d4_100",
+    "d5_100",
     "composite_formula_id",
+    "display_formula_id",
+    "display_scale",
+    "display_scale_note",
     "composite_label",
     "experimental",
     "official_ranking",
@@ -157,15 +169,62 @@ def _write_outputs(
         paths[name.replace(".csv", "_csv")] = p
 
     # Commit-friendly deliverables (summaries). Full country-year stays staged/parquet (gitignored).
+    ranking = pd.DataFrame()
+    if headline is not None and not headline.empty and "hefi_all5_100" in headline.columns:
+        ranking = headline.copy()
+        if "rank" not in ranking.columns:
+            ranking.insert(0, "rank", range(1, len(ranking) + 1))
+        rank_cols = [
+            c
+            for c in (
+                "rank",
+                "geo_code",
+                "geo_name",
+                "year",
+                "hefi_all5_100",
+                "hefi_all5",
+                "d1_100",
+                "d2_100",
+                "d3_100",
+                "d4_100",
+                "d5_100",
+                "d1_z",
+                "d2_z",
+                "d3_z",
+                "d4_z",
+                "d5_z",
+                "d1_best_value_earnings_tier",
+                "d1_best_value_formula_id",
+                "d2_surplus_proxy_formula_id",
+                "d3_employment_buffer_formula_id",
+                "d4_time_freedom_formula_id",
+                "d5_gini_formula_id",
+                "proxy_dims",
+                "d2_disclaimer",
+                "display_formula_id",
+                "experimental",
+                "official_ranking",
+            )
+            if c in ranking.columns
+        ]
+        ranking = ranking[rank_cols]
+
     deliver_map = {
         "composite_trial_year_coverage.csv": coverage,
         "composite_trial_headline_year.csv": headline,
         "composite_trial_latest_all5.csv": latest_all5,
+        "composite_trial_ranking_100.csv": ranking,
     }
     for name, frame in deliver_map.items():
+        if frame is None or (isinstance(frame, pd.DataFrame) and frame.empty and "ranking" in name):
+            continue
         p = settings.deliverables_dir / name
         frame.to_csv(p, index=False)
         paths[f"deliverables_{name}"] = p
+        if name == "composite_trial_ranking_100.csv":
+            staged = out_csv / name
+            frame.to_csv(staged, index=False)
+            paths["ranking_100_csv"] = staged
 
     summary_path = settings.deliverables_dir / "composite_trial_summary.json"
     write_manifest_json(summary_path, summary)
@@ -221,22 +280,36 @@ def run_composite_trial(settings: Settings | None = None) -> dict[str, Any]:
     if headline_year is None:
         headline = pd.DataFrame()
     else:
+        sort_col = "hefi_all5_100" if "hefi_all5_100" in composite.columns else "hefi_all5"
         headline = (
             composite.loc[
                 (composite["year"] == headline_year) & composite["hefi_all5"].notna()
             ]
-            .sort_values("hefi_all5", ascending=False)
+            .sort_values(["hefi_all5_100", "hefi_all5"], ascending=False)
             .reset_index(drop=True)
         )
+        if sort_col in headline.columns:
+            headline.insert(0, "rank", range(1, len(headline) + 1))
     latest_all5 = latest_all5_snapshot(composite)
+    if not latest_all5.empty and "hefi_all5_100" in latest_all5.columns:
+        latest_all5 = latest_all5.sort_values(
+            ["hefi_all5_100", "hefi_all5"], ascending=False
+        ).reset_index(drop=True)
 
     finished = utc_now_iso()
     sample_cols = [
         c
         for c in (
+            "rank",
             "geo_code",
             "geo_name",
+            "hefi_all5_100",
             "hefi_all5",
+            "d1_100",
+            "d2_100",
+            "d3_100",
+            "d4_100",
+            "d5_100",
             "hefi_available",
             "n_dims_present",
             "missing_dims",
@@ -245,30 +318,29 @@ def run_composite_trial(settings: Settings | None = None) -> dict[str, Any]:
         )
         if c in (headline.columns if not headline.empty else composite.columns)
     ]
-    top5 = (
-        headline[sample_cols].head(5).to_dict(orient="records") if not headline.empty else []
-    )
-    bottom5 = (
-        headline[sample_cols].tail(5).iloc[::-1].to_dict(orient="records")
-        if not headline.empty
-        else []
-    )
+    def _sample(frame: pd.DataFrame) -> list[dict[str, Any]]:
+        cols = [c for c in sample_cols if c in frame.columns]
+        return frame[cols].to_dict(orient="records")
+
+    top5 = _sample(headline.head(5)) if not headline.empty else []
+    bottom5 = _sample(headline.tail(5).iloc[::-1]) if not headline.empty else []
 
     # Available-dims sensitivity: last year with all5>0, keep n_dims_present >= 4 only
     avail_year = None
     avail_panel = pd.DataFrame()
     if not coverage.empty and (coverage["n_all5"] > 0).any():
         avail_year = int(coverage.loc[coverage["n_all5"] > 0, "year"].max())
+        avail_sort = (
+            "hefi_available_100"
+            if "hefi_available_100" in composite.columns
+            else "hefi_available"
+        )
         avail_panel = composite.loc[
             (composite["year"] == avail_year) & (composite["n_dims_present"] >= 4)
-        ].sort_values("hefi_available", ascending=False)
-    avail_top5 = (
-        avail_panel[sample_cols].head(5).to_dict(orient="records") if not avail_panel.empty else []
-    )
+        ].sort_values(avail_sort, ascending=False)
+    avail_top5 = _sample(avail_panel.head(5)) if not avail_panel.empty else []
     avail_bottom5 = (
-        avail_panel[sample_cols].tail(5).iloc[::-1].to_dict(orient="records")
-        if not avail_panel.empty
-        else []
+        _sample(avail_panel.tail(5).iloc[::-1]) if not avail_panel.empty else []
     )
 
     summary: dict[str, Any] = {
@@ -280,9 +352,11 @@ def run_composite_trial(settings: Settings | None = None) -> dict[str, Any]:
         "official_ranking": False,
         "label": COMPOSITE_LABEL,
         "composite_formula_id": COMPOSITE_FORMULA_ID,
+        "display_formula_id": COMPOSITE_DISPLAY_FORMULA_ID,
         "user_override_note": (
             "User requested equal-weight experimental composite trial on 2026-12-08 "
-            "(Asia/Shanghai), overriding Phase 2 default 'no composite'."
+            "(Asia/Shanghai), overriding Phase 2 default 'no composite'. "
+            "Follow-up: display scores on 0–100 scale (百分制)."
         ),
         "normalization": {
             "method": "z-score",
@@ -290,7 +364,20 @@ def run_composite_trial(settings: Settings | None = None) -> dict[str, Any]:
             "d1_special": "within year AND within earnings_tier (hourly/monthly/oecd_annual)",
             "d5_orientation": "lower Gini is better → values negated before z-score",
             "min_peers": 3,
-            "sensitivity": "min-max columns also written (*_minmax) but not used in headline",
+            "sensitivity": "raw dim min-max columns (*_minmax) retained; not headline",
+            "display_0_100": PERCENT_SCALE_NOTE,
+        },
+        "display_scale": {
+            "method": "within_year_minmax_of_hefi_all5_among_all5_cohort",
+            "range": [0, 100],
+            "preserves_hefi_all5_order": True,
+            "dimension_scores": (
+                "d1_100…d5_100 = min–max of each dim z within same all-5 cohort/year × 100"
+            ),
+            "why_not_percentile": (
+                "Percentile×100 also preserves order but compresses gaps; "
+                "cohort min–max keeps relative spacing of hefi_all5 and maps clearly to 0–100."
+            ),
         },
         "weights": {
             "all5": "equal 1/5 when all five dimension z-scores present",
@@ -329,6 +416,7 @@ def run_composite_trial(settings: Settings | None = None) -> dict[str, Any]:
         "formula_catalog": formula_catalog_for_composite(),
         "caveats": [
             "EXPERIMENTAL — not an official HEFI ranking or league table.",
+            "0–100 scores are relative to the same-year all-5 cohort (min=0, max=100), not absolute capability.",
             "D1 earnings tiers are not unit-comparable; D1 z uses within-tier peers only.",
             "D2 is a national-accounts surplus proxy, not household disposable surplus.",
             "D3 uses employment buffer only (quality/safety-net panels not fused; no DSR).",

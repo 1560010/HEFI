@@ -1,75 +1,152 @@
 {
-  "run_id": "p0-20261207T084814Z",
+  "run_id": "p0-20261208T010243Z",
   "year_window": "2000-2026",
-  "started_at": "2026-12-07T08:48:14+00:00",
+  "started_at": "2026-12-08T01:02:43+00:00",
   "sources": {
+    "wb_wdi": {
+      "ok": true,
+      "message": "WDI API collect finished (55705 obs; 12/12 ok)",
+      "stats": {
+        "total_observations": 55705,
+        "requested": 12,
+        "failed": [],
+        "per_code": {
+          "FP.CPI.TOTL": {
+            "status": "ok",
+            "observations": 4721,
+            "api_rows": 6916
+          },
+          "PA.NUS.PPP": {
+            "status": "ok",
+            "observations": 5153,
+            "api_rows": 6916
+          },
+          "NE.CON.PRVT.PC.KD": {
+            "status": "ok",
+            "observations": 5160,
+            "api_rows": 6916
+          },
+          "NY.ADJ.NNTY.PC.KD": {
+            "status": "ok",
+            "observations": 3799,
+            "api_rows": 6916
+          },
+          "SL.UEM.TOTL.ZS": {
+            "status": "ok",
+            "observations": 6096,
+            "api_rows": 6916
+          },
+          "SL.EMP.VULN.ZS": {
+            "status": "ok",
+            "observations": 6096,
+            "api_rows": 6916
+          },
+          "SL.EMP.WORK.ZS": {
+            "status": "ok",
+            "observations": 6096,
+            "api_rows": 6916
+          },
+          "SL.EMP.TOTL.SP.ZS": {
+            "status": "ok",
+            "observations": 6096,
+            "api_rows": 6916
+          },
+          "SI.POV.GINI": {
+            "status": "ok",
+            "observations": 1866,
+            "api_rows": 6916
+          },
+          "SI.DST.FRST.20": {
+            "status": "ok",
+            "observations": 1866,
+            "api_rows": 6916
+          },
+          "SI.DST.10TH.10": {
+            "status": "ok",
+            "observations": 1866,
+            "api_rows": 6916
+          },
+          "SP.POP.TOTL": {
+            "status": "ok",
+            "observations": 6890,
+            "api_rows": 6916
+          }
+        }
+      },
+      "n_countries": 296
+    },
+    "ilostat": {
+      "ok": true,
+      "message": "ILOSTAT selected bulk finished (1079319 obs; 7/7 ok; toc_rows=1968)",
+      "stats": {
+        "written": 1079319,
+        "requested": 7,
+        "failed": [],
+        "per_id": {
+          "EAR_EHRA_SEX_NB_A": {
+            "status": "ok",
+            "observations": 2727,
+            "raw_bytes": 22731
+          },
+          "EAR_EMTA_SEX_NB_A": {
+            "status": "ok",
+            "observations": 5100,
+            "raw_bytes": 49017
+          },
+          "HOW_TEMP_SEX_NB_A": {
+            "status": "ok",
+            "observations": 11496,
+            "raw_bytes": 73145
+          },
+          "UNE_DEAP_SEX_AGE_RT_A": {
+            "status": "ok",
+            "observations": 237344,
+            "raw_bytes": 1923584
+          },
+          "SDG_0131_SEX_SOC_RT_A": {
+            "status": "ok",
+            "observations": 36286,
+            "raw_bytes": 184757
+          },
+          "EMP_2EMP_SEX_ECO_NB_A": {
+            "status": "ok",
+            "observations": 738888,
+            "raw_bytes": 7075281
+          },
+          "SDG_0852_SEX_AGE_RT_A": {
+            "status": "ok",
+            "observations": 47478,
+            "raw_bytes": 324619
+          }
+        },
+        "toc_rows": 1968
+      }
+    },
     "oecd_de": {
       "ok": true,
-      "message": "OECD selected collect finished (122030 new obs; 8 queries). Respect 60 data downloads/hour.",
+      "message": "OECD selected collect finished (1003 new obs; 1 queries). Respect 60 data downloads/hour.",
       "stats": {
-        "total_observations": 122030,
+        "total_observations": 1003,
         "results": [
           {
             "id": "OECD.ELS.SAE|DSD_EARNINGS@AV_AN_WAGE|1.0|.WG.USD_PPP.A.Q.MEAN._Z|2000|2026",
             "status": "ok",
             "observations": 1003,
             "url": "https://sdmx.oecd.org/public/rest/data/OECD.ELS.SAE,DSD_EARNINGS@AV_AN_WAGE,1.0/.WG.USD_PPP.A.Q.MEAN._Z?dimensionAtObservation=AllDimensions&format=csvfilewithlabels&startPeriod=2000&endPeriod=2026"
-          },
-          {
-            "id": "OECD.ELS.SAE|DSD_EARNINGS@GENDER_WAGE_GAP|1.1|all|2000|2026",
-            "status": "ok",
-            "observations": 3132,
-            "url": "https://sdmx.oecd.org/public/rest/data/OECD.ELS.SAE,DSD_EARNINGS@GENDER_WAGE_GAP,1.1/all?dimensionAtObservation=AllDimensions&format=csvfilewithlabels&startPeriod=2000&endPeriod=2026"
-          },
-          {
-            "id": "OECD.ELS.SAE|DSD_EARNINGS@DEC_I|1.0|all|2000|2026",
-            "status": "ok",
-            "observations": 7704,
-            "url": "https://sdmx.oecd.org/public/rest/data/OECD.ELS.SAE,DSD_EARNINGS@DEC_I,1.0/all?dimensionAtObservation=AllDimensions&format=csvfilewithlabels&startPeriod=2000&endPeriod=2026"
-          },
-          {
-            "id": "OECD.ELS.SAE|DSD_EARNINGS@MIN2AVE|1.0|all|2000|2026",
-            "status": "ok",
-            "observations": 1559,
-            "url": "https://sdmx.oecd.org/public/rest/data/OECD.ELS.SAE,DSD_EARNINGS@MIN2AVE,1.0/all?dimensionAtObservation=AllDimensions&format=csvfilewithlabels&startPeriod=2000&endPeriod=2026"
-          },
-          {
-            "id": "OECD.ELS.SAE|DSD_EARNINGS@RMW|1.0|all|2000|2026",
-            "status": "ok",
-            "observations": 3684,
-            "url": "https://sdmx.oecd.org/public/rest/data/OECD.ELS.SAE,DSD_EARNINGS@RMW,1.0/all?dimensionAtObservation=AllDimensions&format=csvfilewithlabels&startPeriod=2000&endPeriod=2026"
-          },
-          {
-            "id": "OECD.SDD.NAD|DSD_NAAG@DF_NAAG_V|1.0|all|2000|2026",
-            "status": "ok",
-            "observations": 19310,
-            "url": "https://sdmx.oecd.org/public/rest/data/OECD.SDD.NAD,DSD_NAAG@DF_NAAG_V,1.0/all?dimensionAtObservation=AllDimensions&format=csvfilewithlabels&startPeriod=2000&endPeriod=2026"
-          },
-          {
-            "id": "OECD.ECO.MPD|DSD_AN_HOUSE_PRICES@DF_HOUSE_PRICES|1.0|all|2000|2026",
-            "status": "ok",
-            "observations": 35603,
-            "url": "https://sdmx.oecd.org/public/rest/data/OECD.ECO.MPD,DSD_AN_HOUSE_PRICES@DF_HOUSE_PRICES,1.0/all?dimensionAtObservation=AllDimensions&format=csvfilewithlabels&startPeriod=2000&endPeriod=2026"
-          },
-          {
-            "id": "OECD.SDD.NAD|DSD_EGDNA_INC_HHT@DF_INC_HHT|1.0|all|2000|2026",
-            "status": "ok",
-            "observations": 50035,
-            "url": "https://sdmx.oecd.org/public/rest/data/OECD.SDD.NAD,DSD_EGDNA_INC_HHT@DF_INC_HHT,1.0/all?dimensionAtObservation=AllDimensions&format=csvfilewithlabels&startPeriod=2000&endPeriod=2026"
           }
         ]
       }
     }
   },
-  "coverage_rows": 56,
-  "finished_at": "2026-12-07T08:57:30+00:00",
+  "coverage_rows": 20,
+  "finished_at": "2026-12-08T01:04:37+00:00",
   "data_layout": {
-    "raw": "/workspace/data/raw",
-    "cache": "/workspace/data/cache",
-    "parquet": "/workspace/data/parquet",
-    "staged_csv": "/workspace/data/staged",
-    "duckdb": "/workspace/data/duckdb/hefi.duckdb",
-    "deliverables": "/workspace/data/deliverables",
+    "raw": "/agent/repos/HEFI/data/raw",
+    "cache": "/agent/repos/HEFI/data/cache",
+    "parquet": "/agent/repos/HEFI/data/parquet",
+    "staged_csv": "/agent/repos/HEFI/data/staged",
+    "duckdb": "/agent/repos/HEFI/data/duckdb/hefi.duckdb",
+    "deliverables": "/agent/repos/HEFI/data/deliverables",
     "note": "Large raw/cache/parquet/duckdb paths are gitignored; commit metadata only."
   }
 }

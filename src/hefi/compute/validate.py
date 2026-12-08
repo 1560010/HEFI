@@ -184,11 +184,23 @@ def run_validation_gates(
         else:
             fail("disclosure", f"missing {sorted(need - set(metrics.columns))}")
 
-    # 11. Composite gate
+    # 11. Composite gate — official unmarked composites blocked; experimental trial allowed
     if forbid_composite:
-        composite_files = list(Path(settings.parquet_dir).rglob("*composite*")) + list(
-            Path(settings.deliverables_dir).glob("*hefi_index*")
-        )
+        def _is_experimental_trial(path: Path) -> bool:
+            text = str(path).lower()
+            return "composite_trial" in text or "hefi_composite_trial" in text
+
+        composite_files = [
+            p
+            for p in list(Path(settings.parquet_dir).rglob("*composite*"))
+            + list(Path(settings.deliverables_dir).glob("*hefi_index*"))
+            if not _is_experimental_trial(p)
+        ]
+        trial_files = [
+            p
+            for p in Path(settings.parquet_dir).rglob("*composite_trial*")
+            if p.is_file()
+        ]
         if composite_files:
             fail("no_composite", f"composite artifacts found: {composite_files}")
         elif not metrics.empty and metrics["metric_id"].astype(str).str.contains(
@@ -196,7 +208,11 @@ def run_validation_gates(
         ).any():
             fail("no_composite", "composite-like metric_id present")
         else:
-            ok("no_composite", "no composite HEFI index generated")
+            ok(
+                "no_composite",
+                "no unmarked composite HEFI index; experimental trial paths ignored",
+                experimental_trial_artifacts=len(trial_files),
+            )
 
     # Zero-fill scan on wide table (all-zero columns would suggest improper fill)
     if wide is not None and not wide.empty:

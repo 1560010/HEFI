@@ -1,7 +1,7 @@
 {
-  "run_id": "basic-dim-2026-12-08T004400Z0000",
-  "started_at": "2026-12-08T00:44:00+00:00",
-  "finished_at": "2026-12-08T00:44:02+00:00",
+  "run_id": "basic-dim-2026-12-08T010442Z0000",
+  "started_at": "2026-12-08T01:04:42+00:00",
+  "finished_at": "2026-12-08T01:04:44+00:00",
   "phase": "Phase2-Basic-dimensions",
   "composite": false,
   "h_ref": 40.0,

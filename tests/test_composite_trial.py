@@ -149,3 +149,23 @@ def test_headline_year_prefers_max_all5_then_latest() -> None:
     )
     assert pick_headline_year(cov) == 2021
     assert year_coverage(assemble_composite(normalize_dimensions(_toy_wide(), priority_codes=set(_toy_wide()["geo_code"]))))["n_all5"].sum() >= 1
+
+
+def test_percent_scale_preserves_all5_order_and_bounds() -> None:
+    wide = _toy_wide()
+    out = assemble_composite(normalize_dimensions(wide, priority_codes=set(wide["geo_code"])))
+    y2020 = out[(out["year"] == 2020) & out["hefi_all5"].notna()].copy()
+    assert y2020["hefi_all5_100"].notna().all()
+    assert abs(float(y2020["hefi_all5_100"].min()) - 0.0) < 1e-9
+    assert abs(float(y2020["hefi_all5_100"].max()) - 100.0) < 1e-9
+    # Order of hefi_all5_100 matches hefi_all5
+    by_z = y2020.sort_values("hefi_all5", ascending=False)["geo_code"].tolist()
+    by_100 = y2020.sort_values("hefi_all5_100", ascending=False)["geo_code"].tolist()
+    assert by_z == by_100
+    # Dim 0–100 only on all-5 rows; missing all5 stays NA
+    ggg = out[(out["geo_code"] == "GGG") & (out["year"] == 2021)].iloc[0]
+    assert pd.isna(ggg["hefi_all5_100"])
+    assert pd.isna(ggg["d1_100"])
+    assert y2020["d1_100"].notna().all()
+    assert abs(float(y2020["d5_100"].min()) - 0.0) < 1e-9
+    assert abs(float(y2020["d5_100"].max()) - 100.0) < 1e-9

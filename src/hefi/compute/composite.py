@@ -66,8 +66,14 @@ DIM_SPECS: list[dict[str, Any]] = [
 ]
 
 COMPOSITE_FORMULA_ID = "HEFI-EQ-TRIAL-Z"
+COMPOSITE_DISPLAY_FORMULA_ID = "HEFI-EQ-TRIAL-Z100"
 COMPOSITE_LABEL = "experimental_equal_weight_zscore_trial"
 MIN_GROUP_N = 3  # minimum peers to compute a within-group z-score
+PERCENT_SCALE_NOTE = (
+    "Display 0–100: within-year min–max of hefi_all5 among same-year all-5 countries "
+    "mapped to [0,100] (strictly order-preserving vs hefi_all5). "
+    "Dimension d*_100 use the same all-5 cohort/year min–max of each dimension z."
+)
 
 
 def _oriented_values(series: pd.Series, direction: str) -> pd.Series:
@@ -240,6 +246,78 @@ def assemble_composite(normalized: pd.DataFrame) -> pd.DataFrame:
 
     df["proxy_dims"] = df.apply(_proxy_flags, axis=1)
 
+    return apply_percent_scale(df)
+
+
+def apply_percent_scale(composite: pd.DataFrame) -> pd.DataFrame:
+    """Map composite + dim z-scores to easy-to-read 0–100 display scores.
+
+    Method (chosen for stable relative order vs ``hefi_all5``)
+    ---------------------------------------------------------
+    Within each calendar year, among countries with non-null ``hefi_all5``
+    (same-year all-5 cohort):
+
+    - ``hefi_all5_100`` = 100 × min–max(``hefi_all5``) → [0, 100]
+      (monotonic in ``hefi_all5``; bottom of cohort = 0, top = 100).
+    - ``d1_100``…``d5_100`` = 100 × min–max of each dimension z in the
+      **same** all-5 cohort/year (not the full priority set).
+
+    Countries without all-5 stay NA on these display columns (no zero-fill).
+    ``hefi_available_100`` is a secondary display: min–max of ``hefi_available``
+    among rows with ≥1 present dim in that year (not used for headline ranking).
+    """
+    if composite is None or composite.empty:
+        return composite
+
+    df = composite.copy()
+    for col in (
+        "hefi_all5_100",
+        "hefi_available_100",
+        "d1_100",
+        "d2_100",
+        "d3_100",
+        "d4_100",
+        "d5_100",
+    ):
+        df[col] = np.nan
+
+    z_cols = [s["z_col"] for s in DIM_SPECS]
+    pct_cols = ["d1_100", "d2_100", "d3_100", "d4_100", "d5_100"]
+
+    for year, idx in df.groupby("year").groups.items():
+        year_idx = list(idx)
+        all5_mask = df.loc[year_idx, "hefi_all5"].notna()
+        all5_idx = [year_idx[i] for i, ok in enumerate(all5_mask.to_numpy()) if ok]
+        if len(all5_idx) >= 2:
+            s = df.loc[all5_idx, "hefi_all5"].astype(float)
+            lo, hi = float(s.min()), float(s.max())
+            if hi > lo and np.isfinite(lo) and np.isfinite(hi):
+                df.loc[all5_idx, "hefi_all5_100"] = 100.0 * (s - lo) / (hi - lo)
+            for z_col, p_col in zip(z_cols, pct_cols):
+                if z_col not in df.columns:
+                    continue
+                zs = df.loc[all5_idx, z_col].astype(float)
+                zlo, zhi = float(zs.min()), float(zs.max())
+                if zhi > zlo and np.isfinite(zlo) and np.isfinite(zhi):
+                    df.loc[all5_idx, p_col] = 100.0 * (zs - zlo) / (zhi - zlo)
+
+        avail_mask = df.loc[year_idx, "hefi_available"].notna()
+        avail_idx = [year_idx[i] for i, ok in enumerate(avail_mask.to_numpy()) if ok]
+        if len(avail_idx) >= 2:
+            a = df.loc[avail_idx, "hefi_available"].astype(float)
+            alo, ahi = float(a.min()), float(a.max())
+            if ahi > alo and np.isfinite(alo) and np.isfinite(ahi):
+                df.loc[avail_idx, "hefi_available_100"] = 100.0 * (a - alo) / (ahi - alo)
+
+    df["display_scale"] = "0_100_minmax_all5_cohort"
+    df["display_formula_id"] = COMPOSITE_DISPLAY_FORMULA_ID
+    df["display_scale_note"] = PERCENT_SCALE_NOTE
+    # Keep internal z-mean; headline ranking uses hefi_all5_100 (same order).
+    df["normalization"] = (
+        str(df["normalization"].iloc[0]) + "; " + PERCENT_SCALE_NOTE
+        if "normalization" in df.columns and len(df)
+        else PERCENT_SCALE_NOTE
+    )
     return df
 
 
@@ -309,7 +387,19 @@ def formula_catalog_for_composite() -> dict[str, Any]:
             "official": False,
             "inputs": {s["dim"]: FORMULA_IDS.get(_formula_for_dim(s["dim"]), {}) for s in DIM_SPECS},
             "d2_disclaimer": D2_PROXY_DISCLAIMER,
-        }
+        },
+        COMPOSITE_DISPLAY_FORMULA_ID: {
+            "name": "ExperimentalEqualWeightZScoreTrial_0_100",
+            "expression": (
+                "hefi_all5_100 = 100 * minmax(hefi_all5) within year among all-5 countries; "
+                "d*_100 = 100 * minmax(d*_z) in the same all-5 cohort/year"
+            ),
+            "level": "Basic-experimental-display",
+            "official": False,
+            "preserves_hefi_all5_order": True,
+            "note": PERCENT_SCALE_NOTE,
+            "d2_disclaimer": D2_PROXY_DISCLAIMER,
+        },
     }
 
 

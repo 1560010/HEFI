@@ -38,6 +38,20 @@ Missing raw values stay **NA**. There is **no zero-fill** of missing dimensions 
 
 Default weights when all five present: **1/5 each**. Formula ID: `HEFI-EQ-TRIAL-Z`.
 
+## Display scale (0–100 / 百分制)
+
+Headline ranking uses an easy-to-read **0–100** score that **preserves the relative order of `hefi_all5`**:
+
+| Column | Rule |
+|--------|------|
+| `hefi_all5_100` | Within each year, among same-year **all-5** countries only: \(100 \times \mathrm{minmax}(\texttt{hefi\_all5})\) → bottom of cohort = 0, top = 100 |
+| `d1_100`…`d5_100` | Same all-5 cohort/year: \(100 \times \mathrm{minmax}(d*_z)\) for each dimension |
+| `hefi_available_100` | Secondary only: min–max of `hefi_available` among rows with ≥1 dim that year (not headline) |
+
+**Why not percentile×100?** Both preserve order; cohort min–max keeps the **spacing** of the equal-weight z-mean and maps clearly onto [0,100]. Display formula ID: `HEFI-EQ-TRIAL-Z100`.
+
+These 0–100 values are **relative to the year’s all-5 cohort**, not absolute capability scores.
+
 ## Headline year selection
 
 Among calendar years with `n_all5 > 0`, pick the year that **maximizes** all-5 country count; ties → **later** year. That panel is `composite_trial_headline_year.csv`.
@@ -64,7 +78,8 @@ PYTHONPATH=src python -m hefi compute-composite-trial
 |------|----------|
 | `data/parquet/hefi_composite_trial/*.parquet` | Full country–year + coverage (gitignored) |
 | `data/staged/hefi_composite_trial/*.csv` | CSV mirrors (gitignored) |
-| `data/deliverables/composite_trial_headline_year.csv` | All-5 panel for headline year |
+| `data/deliverables/composite_trial_headline_year.csv` | All-5 panel for headline year (incl. 0–100) |
+| `data/deliverables/composite_trial_ranking_100.csv` | Full headline ranking CSV (rank + 百分制 + dim 0–100) |
 | `data/deliverables/composite_trial_latest_all5.csv` | Per-country latest year with all-5 |
 | `data/deliverables/composite_trial_year_coverage.csv` | Counts by year |
 | `data/deliverables/composite_trial_available_n4plus.csv` | Available-dims sensitivity (≥4 dims) |
@@ -74,7 +89,8 @@ PYTHONPATH=src python -m hefi compute-composite-trial
 ## Disclosure / caveats
 
 1. **Experimental — not an official HEFI ranking or league table.**
-2. Every D2 contribution keeps: 国民账户代理，非家庭可支配剩余 / National-accounts proxy, not household disposable surplus.
-3. D1 within-tier z-scores make “relative standing among peer tier” comparable; cross-tier absolute wages are not.
-4. Equal weights are a **trial default**, not an endorsed preference scheme.
-5. Do not interpret `hefi_available` with only 1–2 dims as a country ranking.
+2. 0–100 scores are relative to the same-year all-5 cohort (min=0, max=100), not absolute.
+3. Every D2 contribution keeps: 国民账户代理，非家庭可支配剩余 / National-accounts proxy, not household disposable surplus.
+4. D1 within-tier z-scores make “relative standing among peer tier” comparable; cross-tier absolute wages are not.
+5. Equal weights are a **trial default**, not an endorsed preference scheme.
+6. Do not interpret `hefi_available` with only 1–2 dims as a country ranking.

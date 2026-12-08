@@ -3,7 +3,9 @@
 from __future__ import annotations
 
 import logging
+import shutil
 from collections.abc import Callable, Iterator
+from pathlib import Path
 from typing import Any
 
 import httpx
@@ -165,6 +167,103 @@ class HttpClient:
         import json
 
         return json.loads(text)
+
+    def download_to_path(
+        self,
+        url: str,
+        dest: Path,
+        *,
+        params: dict[str, Any] | None = None,
+        headers: dict[str, str] | None = None,
+        cache_key: str | None = None,
+        cache_suffix: str = ".bin",
+        use_cache: bool = True,
+        chunk_size: int = 1024 * 1024,
+        timeout_seconds: float | None = None,
+    ) -> tuple[Path, bool]:
+        """Stream a potentially large response to ``dest``.
+
+        Returns ``(path, cache_hit)``. When ``use_cache`` and ``cache_key`` are
+        set, a prior cache body is copied to ``dest`` instead of re-downloading.
+        """
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        if use_cache and cache_key and self.cache:
+            hit = self.cache.get(self.source_id, cache_key, suffix=cache_suffix)
+            if hit:
+                logger.info("cache hit %s %s -> %s", self.source_id, cache_key, dest)
+                if hit.path.resolve() != dest.resolve():
+                    shutil.copyfile(hit.path, dest)
+                return dest, True
+
+        attempts = max(1, self.max_retries)
+        # Large bulk files need a long read timeout; connect can stay moderate.
+        stream_timeout = httpx.Timeout(
+            timeout_seconds if timeout_seconds is not None else max(self.timeout, 600.0),
+            connect=min(60.0, max(self.timeout, 30.0)),
+        )
+
+        @retry(
+            reraise=True,
+            stop=stop_after_attempt(attempts),
+            wait=wait_exponential(
+                multiplier=self.backoff_base_seconds, min=1, max=120
+            ),
+            retry=retry_if_exception_type((httpx.TransportError, httpx.TimeoutException)),
+        )
+        def _do() -> int:
+            if self.rate_limiter:
+                self.rate_limiter.wait()
+            tmp = dest.with_suffix(dest.suffix + ".partial")
+            with self._client.stream(
+                "GET",
+                url,
+                params=params,
+                headers=headers,
+                timeout=stream_timeout,
+            ) as response:
+                if response.status_code in {429, 500, 502, 503, 504}:
+                    raise httpx.TransportError(
+                        f"transient HTTP {response.status_code} for {url}"
+                    )
+                if response.status_code >= 400:
+                    raise HttpError(
+                        f"GET {url} failed: HTTP {response.status_code}",
+                        status_code=response.status_code,
+                    )
+                bytes_written = 0
+                with tmp.open("wb") as fh:
+                    for chunk in response.iter_bytes(chunk_size):
+                        fh.write(chunk)
+                        bytes_written += len(chunk)
+            tmp.replace(dest)
+            return bytes_written
+
+        nbytes = _do()
+        logger.info("downloaded %s bytes -> %s", nbytes, dest)
+        if use_cache and cache_key and self.cache:
+            # Point cache at the on-disk file without reloading into RAM.
+            body, meta = self.cache._paths(self.source_id, cache_key, cache_suffix)
+            if body.resolve() != dest.resolve():
+                shutil.copyfile(dest, body)
+            import json
+            from datetime import datetime, timezone
+
+            meta.write_text(
+                json.dumps(
+                    {
+                        "source_id": self.source_id,
+                        "key": cache_key,
+                        "url": url,
+                        "bytes": nbytes,
+                        "saved_at": datetime.now(timezone.utc).isoformat(),
+                        "extra": {"streamed": True},
+                    },
+                    ensure_ascii=False,
+                    indent=2,
+                ),
+                encoding="utf-8",
+            )
+        return dest, False
 
     def paginate(
         self,

@@ -54,6 +54,13 @@ def build_parser() -> argparse.ArgumentParser:
         default=[],
         help="Indicator code / id (repeatable)",
     )
+    collect.add_argument(
+        "--country",
+        action="append",
+        dest="countries",
+        default=[],
+        help="Country / economy code (repeatable; WID alpha-2 etc.)",
+    )
 
     sub.add_parser("init-deliverables", help="Write empty deliverable CSV skeletons")
     sub.add_parser("list-sources", help="List registered collectors")
@@ -129,8 +136,14 @@ def main(argv: list[str] | None = None) -> int:
         if args.indicators:
             if args.source == "ilostat":
                 kwargs["indicator_ids"] = args.indicators
+            elif args.source == "un_sdg":
+                kwargs["series"] = args.indicators
+            elif args.source == "eurostat":
+                kwargs["datasets"] = args.indicators
             else:
                 kwargs["indicators"] = args.indicators
+        if args.countries:
+            kwargs["countries"] = args.countries
         try:
             result = collector.collect(**kwargs)
         finally:

@@ -94,10 +94,26 @@ PYTHONPATH=src python scripts/run_p0_download.py --only ilostat
 PYTHONPATH=src python scripts/run_p0_download.py --only oecd_de
 ```
 
+### P1 Full-gap ingest (Phase 2)
+
+Order: **WID → BIS `WS_DSR` → PIP survey → Eurostat → UN SDG unpaid care**.
+
+```bash
+PYTHONPATH=src python scripts/run_p1_download.py
+PYTHONPATH=src python scripts/run_p1_download.py --only wid
+PYTHONPATH=src python scripts/run_p1_download.py --only bis_stats
+PYTHONPATH=src python scripts/run_p1_download.py --only wb_pip
+# WID subset (alpha-2) instead of full zip:
+PYTHONPATH=src python scripts/run_p1_download.py --only wid --wid-countries US DE JP GB FR
+```
+
+Does **not** compute composite HEFI. `WS_TC` / credit stock are tagged auxiliary and must never replace DSR. PIP interpolated rows are excluded from the primary survey parquet (`fill_gaps=false`).
+
 Large raw/cache/parquet/DuckDB files stay gitignored under `data/`. Commit-friendly outputs:
 
 - `data/deliverables/*.csv` (logs, dictionary, geography, coverage)
 - `data/manifests/p0_latest.json`
+- `data/manifests/p1_latest.json`
 
 OECD: hard limit **60 data downloads/hour** — responses are cached; prefer the prioritized query list.
 

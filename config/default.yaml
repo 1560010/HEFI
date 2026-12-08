@@ -32,6 +32,11 @@ rate_limits:
   ilostat: 1.0
   # OECD: hard limit 60 data downloads / hour ≈ 0.0167/s
   oecd_de: 0.015
+  wb_pip: 1.0
+  wid: 0.5
+  bis_stats: 0.5
+  eurostat: 0.5
+  un_sdg: 1.0
   default: 1.0
 
 sources:
@@ -63,6 +68,7 @@ sources:
     priority: P1
     # HTTPS SSL failed in survey environment; HTTP bulk works
     bulk_base_url: http://data.wid.world/bulk_download
+    all_data_url: http://data.wid.world/bulk_download/wid_all_data.zip
     auth_required: false
   eurostat:
     priority: P1
@@ -106,3 +112,25 @@ smoke:
       key: AUS.WG.USD_PPP.A.Q.MEAN._Z
       start_period: "2020"
       end_period: "2022"
+
+# Phase 2 P1 HEFI Full gap targets (§5.2)
+p1:
+  wid_concept_prefixes:
+    - adiinc
+    - sdiinc
+    - aptinc
+    - sptinc
+    - shweal
+    - ahweal
+  wid_age_pop_suffix: "992j"
+  bis_dataflows:
+    - WS_DSR
+    - WS_CREDIT_GAP
+    - WS_TC
+  eurostat_datasets:
+    - ilc_di03
+    - prc_hicp_aind
+  un_sdg_series:
+    - SL_DOM_TSPDCW
+    - SL_DOM_TSPDDC
+    - SL_DOM_TSPD

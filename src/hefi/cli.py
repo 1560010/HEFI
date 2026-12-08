@@ -57,6 +57,10 @@ def build_parser() -> argparse.ArgumentParser:
 
     sub.add_parser("init-deliverables", help="Write empty deliverable CSV skeletons")
     sub.add_parser("list-sources", help="List registered collectors")
+    sub.add_parser(
+        "compute-basic",
+        help="Compute Basic HEFI dimensional metrics (D1–D5; no composite)",
+    )
 
     return parser
 
@@ -149,6 +153,13 @@ def main(argv: list[str] | None = None) -> int:
             )
         )
         return 0 if result.ok else 1
+
+    if args.command == "compute-basic":
+        from hefi.compute.pipeline import run_basic_dimensions
+
+        summary = run_basic_dimensions(settings)
+        print(json.dumps(summary, ensure_ascii=False, indent=2, default=str))
+        return 0 if summary.get("validation_ok") else 1
 
     parser.error(f"Unknown command: {args.command}")
     return 2

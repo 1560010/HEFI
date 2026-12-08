@@ -1,0 +1,127 @@
+{
+  "gates": {
+    "provenance": {
+      "ok": true,
+      "message": "required provenance columns present",
+      "null_share": {
+        "input_sources": 0.0,
+        "formula_id": 0.0,
+        "role": 0.0
+      }
+    },
+    "role_flags": {
+      "ok": true,
+      "message": "direct|proxy only",
+      "n_proxy": 12939,
+      "n_direct": 15212
+    },
+    "forbidden_scan": {
+      "ok": true,
+      "message": "no GDP-as-Y_d / debt-stock-as-DSR in D1–D5 inputs"
+    },
+    "geography": {
+      "ok": true,
+      "message": "no WB aggregate codes",
+      "n_non_iso3_or_unlisted": 0,
+      "sample_unlisted": []
+    },
+    "obs_vs_est": {
+      "ok": true,
+      "message": "employment_buffer roles present",
+      "n_direct": 2703,
+      "n_proxy": 1419
+    },
+    "coverage": {
+      "ok": true,
+      "message": "compared to priority_ready_countries.csv",
+      "n_priority": 161,
+      "n_with_any_metric": 161,
+      "n_priority_missing_all": 0,
+      "missing_sample": []
+    },
+    "cross_check_samples": {
+      "ok": true,
+      "message": "availability only",
+      "samples": {
+        "USA": {
+          "n_rows": 305,
+          "dimensions": [
+            "D1",
+            "D2",
+            "D3",
+            "D4",
+            "D5"
+          ],
+          "d1_tiers": [
+            "hourly",
+            "monthly",
+            "oecd_annual"
+          ]
+        },
+        "DEU": {
+          "n_rows": 268,
+          "dimensions": [
+            "D1",
+            "D2",
+            "D3",
+            "D4",
+            "D5"
+          ],
+          "d1_tiers": [
+            "monthly",
+            "oecd_annual"
+          ]
+        },
+        "JPN": {
+          "n_rows": 195,
+          "dimensions": [
+            "D1",
+            "D2",
+            "D3",
+            "D5"
+          ],
+          "d1_tiers": [
+            "oecd_annual"
+          ]
+        }
+      }
+    },
+    "ranges": {
+      "ok": true,
+      "message": "spot-checked",
+      "n_flagged": 0,
+      "sample": []
+    },
+    "reproducibility": {
+      "ok": true,
+      "message": "scripted compute; inputs from parquet/raw under data/",
+      "duckdb": "/agent/repos/HEFI/data/duckdb/hefi.duckdb"
+    },
+    "disclosure": {
+      "ok": true,
+      "message": "formula_id/level/role/disclaimer present"
+    },
+    "no_composite": {
+      "ok": true,
+      "message": "no composite HEFI index generated"
+    },
+    "no_zero_fill": {
+      "ok": true,
+      "message": "no all-zero primary columns",
+      "checked": [
+        "d1_best_value",
+        "d2_surplus_proxy",
+        "d3_employment_buffer",
+        "d4_time_freedom",
+        "d5_gini",
+        "d3_vulnerable_emp_share",
+        "d3_wage_salaried_share",
+        "d3_social_protection_coverage",
+        "d5_income_share_bottom20",
+        "d5_income_share_top10"
+      ]
+    }
+  },
+  "ok": true,
+  "failures": []
+}

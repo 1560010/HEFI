@@ -1,0 +1,122 @@
+{
+  "run_id": "basic-dim-2026-12-08T004400Z0000",
+  "started_at": "2026-12-08T00:44:00+00:00",
+  "finished_at": "2026-12-08T00:44:02+00:00",
+  "phase": "Phase2-Basic-dimensions",
+  "composite": false,
+  "h_ref": 40.0,
+  "n_priority_ready": 161,
+  "n_compute_universe": 161,
+  "n_priority_with_any_metric": 161,
+  "n_priority_with_all_five_dims": 122,
+  "coverage_by_dimension": {
+    "D1": 138,
+    "D2": 157,
+    "D3": 161,
+    "D4": 136,
+    "D5": 149
+  },
+  "priority_missing_any": [],
+  "validation_ok": true,
+  "validation_failures": [],
+  "formula_catalog": {
+    "D1-A": {
+      "name": "RealHourlyEarnings",
+      "expression": "EAR_EHRA / FP.CPI.TOTL",
+      "tier": "hourly",
+      "role": "direct",
+      "level": "Basic"
+    },
+    "D1-B": {
+      "name": "RealMonthlyEarnings",
+      "expression": "EAR_EMTA / FP.CPI.TOTL",
+      "tier": "monthly",
+      "role": "direct",
+      "level": "Basic"
+    },
+    "D1-C": {
+      "name": "RealOECDWage",
+      "expression": "DSD_EARNINGS@AV_AN_WAGE (USD PPP constant; do not re-deflate with WDI CPI)",
+      "tier": "oecd_annual",
+      "role": "direct",
+      "level": "Basic"
+    },
+    "D2-B": {
+      "name": "SurplusProxy_NA",
+      "expression": "1 - NE.CON.PRVT.PC.KD / NY.ADJ.NNTY.PC.KD",
+      "tier": "na_proxy",
+      "role": "proxy",
+      "level": "Basic",
+      "disclaimer": "国民账户代理，非家庭可支配剩余 / National-accounts proxy, not household disposable surplus"
+    },
+    "D3-EMP": {
+      "name": "EmploymentBuffer",
+      "expression": "1 - unemployment_rate/100 (ILO UNE preferred; else WDI modeled)",
+      "tier": "panel_employment",
+      "role": "direct_or_proxy",
+      "level": "Basic"
+    },
+    "D3-QUAL": {
+      "name": "EmploymentQuality",
+      "expression": "panel: vulnerable_emp_share; wage_salaried_share (not fused)",
+      "tier": "panel_quality",
+      "role": "proxy",
+      "level": "Basic"
+    },
+    "D3-NET": {
+      "name": "SafetyNetCoverage",
+      "expression": "ILO SDG_0131 social protection coverage % (not fused)",
+      "tier": "panel_safety_net",
+      "role": "proxy",
+      "level": "Basic"
+    },
+    "D4-A": {
+      "name": "TimeFreedom",
+      "expression": "1 - HOW_TEMP / 40 (paid hours only)",
+      "tier": "paid_hours",
+      "role": "direct",
+      "level": "Basic"
+    },
+    "D5-B": {
+      "name": "Gini",
+      "expression": "SI.POV.GINI (WDI primary)",
+      "tier": "gini_primary",
+      "role": "direct",
+      "level": "Basic"
+    },
+    "D5-SAT-BOT20": {
+      "name": "IncomeShareBottom20",
+      "expression": "SI.DST.FRST.20 (satellite)",
+      "tier": "satellite",
+      "role": "direct",
+      "level": "Basic"
+    },
+    "D5-SAT-TOP10": {
+      "name": "IncomeShareTop10",
+      "expression": "SI.DST.10TH.10 (satellite)",
+      "tier": "satellite",
+      "role": "direct",
+      "level": "Basic"
+    }
+  },
+  "artifacts": {
+    "metrics_parquet": "/agent/repos/HEFI/data/parquet/hefi_basic/dimensional_metrics_long.parquet",
+    "wide_parquet": "/agent/repos/HEFI/data/parquet/hefi_basic/country_year_metrics.parquet",
+    "coverage_parquet": "/agent/repos/HEFI/data/parquet/hefi_basic/coverage_by_dimension.parquet",
+    "metrics_csv": "/agent/repos/HEFI/data/staged/hefi_basic/dimensional_metrics_long.csv",
+    "wide_csv": "/agent/repos/HEFI/data/staged/hefi_basic/country_year_metrics.csv",
+    "coverage_csv": "/agent/repos/HEFI/data/staged/hefi_basic/coverage_by_dimension.csv",
+    "deliverables_coverage": "/agent/repos/HEFI/data/deliverables/basic_dimensions_coverage.csv",
+    "validation_json": "/agent/repos/HEFI/data/deliverables/basic_dimensions_validation.json",
+    "latest_year_csv": "/agent/repos/HEFI/data/deliverables/basic_dimensions_latest_year.csv",
+    "duckdb": "/agent/repos/HEFI/data/duckdb/hefi.duckdb"
+  },
+  "n_metric_rows": 28151,
+  "n_wide_rows": 4148,
+  "notes": [
+    "Missing within a dimension remains NA; countries are not dropped from Basic set.",
+    "D2 values carry national-accounts proxy disclaimer.",
+    "D3 panels are not fused; no DSR/composite.",
+    "No GDP used as disposable income."
+  ]
+}

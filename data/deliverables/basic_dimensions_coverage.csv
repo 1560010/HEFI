@@ -1,0 +1,14 @@
+dimension,metric_id,n_country_years,n_countries,n_priority_countries,year_min,year_max,role_mode,formula_ids
+D1,labor_purchasing_power_best,1901,138,138,2000,2025,direct,D1-A|D1-B|D1-C
+D1,oecd_avg_annual_wage_ppp,977,38,38,2000,2025,direct,D1-C
+D1,real_hourly_earnings,824,88,88,2000,2025,direct,D1-A
+D1,real_monthly_earnings,1671,134,134,2000,2025,direct,D1-B
+D2,surplus_proxy_na,2930,157,157,2000,2021,proxy,D2-B
+D3,employment_buffer,4122,161,161,2000,2025,direct,D3-EMP
+D3,social_protection_coverage,398,158,158,2015,2025,proxy,D3-NET
+D3,vulnerable_employment_share,4096,158,158,2000,2025,proxy,D3-QUAL
+D3,wage_salaried_workers_share,4096,158,158,2000,2025,proxy,D3-QUAL
+D4,time_freedom,1784,136,136,2000,2025,direct,D4-A
+D5,gini,1784,149,149,2000,2025,direct,D5-B
+D5,income_share_bottom20,1784,149,149,2000,2025,direct,D5-SAT-BOT20
+D5,income_share_top10,1784,149,149,2000,2025,direct,D5-SAT-TOP10

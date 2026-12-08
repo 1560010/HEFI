@@ -50,18 +50,19 @@ def upsert_indicator_dictionary(
     ensure_deliverable_skeletons(deliverables_dir)
     path = deliverables_dir / "indicator_dictionary.csv"
     cols = DELIVERABLE_SCHEMAS["indicator_dictionary"]
-    frame = _read_csv(path, cols)
-    incoming = pd.DataFrame(list(rows)).reindex(columns=cols)
+    frame = _read_csv(path, cols).astype(str)
+    incoming = pd.DataFrame(list(rows)).reindex(columns=cols).fillna("").astype(str)
     if frame.empty:
         out = incoming
     else:
         keys = ["source_id", "indicator_code"]
-        frame = frame.set_index(keys, drop=False)
-        incoming = incoming.set_index(keys, drop=False)
-        frame.update(incoming)
-        missing = incoming.index.difference(frame.index)
-        out = pd.concat([frame, incoming.loc[missing]], ignore_index=False)
-        out = out.reset_index(drop=True).reindex(columns=cols)
+        # Concat + drop-duplicates avoids pandas update() dtype upcast failures
+        # when existing CSV inferred empty numeric columns.
+        out = (
+            pd.concat([frame, incoming], ignore_index=True)
+            .drop_duplicates(subset=keys, keep="last")
+            .reindex(columns=cols)
+        )
     _write_csv(path, out)
     return path
 

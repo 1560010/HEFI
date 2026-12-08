@@ -1,0 +1,18 @@
+hefi_theme,candidate_variable,source_id,indicator_or_series_code,indicator_name_or_label,geo_notes,time_notes,evidence,status
+labor_purchasing_power,cpi,wb_wdi,FP.CPI.TOTL,CPI,,,basic,candidate
+labor_purchasing_power,ppp,wb_wdi,PA.NUS.PPP,PPP,,,basic,candidate
+labor_purchasing_power,con_pc,wb_wdi,NE.CON.PRVT.PC.KD,CON_PC,,,basic,candidate
+economic_surplus,annty_pc,wb_wdi,NY.ADJ.NNTY.PC.KD,ANNTY_PC,,,basic,candidate
+economic_resilience,u_wdi,wb_wdi,SL.UEM.TOTL.ZS,U modeled,,,basic,candidate
+economic_resilience,vuln,wb_wdi,SL.EMP.VULN.ZS,vulnerable emp,,,basic,candidate
+economic_resilience,wage_share,wb_wdi,SL.EMP.WORK.ZS,wage salaried,,,basic,candidate
+economic_resilience,emp_pop,wb_wdi,SL.EMP.TOTL.SP.ZS,emp to pop,,,basic,candidate
+shared_growth,gini,wb_wdi,SI.POV.GINI,Gini,,,basic,candidate
+shared_growth,bot20,wb_wdi,SI.DST.FRST.20,bottom20,,,basic,candidate
+shared_growth,top10,wb_wdi,SI.DST.10TH.10,top10,,,basic,candidate
+population_denominators,pop,wb_wdi,SP.POP.TOTL,population,,,basic,candidate
+labor_purchasing_power,hourly,ilostat,EAR_EHRA_SEX_NB_A,avg hourly,,,basic,candidate
+labor_purchasing_power,monthly,ilostat,EAR_EMTA_SEX_NB_A,avg monthly,,,basic,candidate
+time_freedom,hours,ilostat,HOW_TEMP_SEX_NB_A,avg weekly hours,,,basic,candidate
+economic_resilience,u_ilo,ilostat,UNE_DEAP_SEX_AGE_RT_A,unemployment,,,basic,candidate
+economic_resilience,social_prot,ilostat,SDG_0131_SEX_SOC_RT_A,social protection,,,basic,candidate

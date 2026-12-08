@@ -77,11 +77,12 @@ class ILOSTATCollector(BaseCollector):
 
     def frame_to_observations(
         self, frame: pd.DataFrame, *, indicator_id: str, url: str
-    ) -> list[Observation]:
+    ) -> list[dict[str, Any]]:
+        """Return observation dicts including sex/classif for downstream filters."""
         download_time = utc_now_iso()
         # Bulk columns observed: ref_area, source, indicator, sex, classif1, time, obs_value, ...
         code_col = "indicator" if "indicator" in frame.columns else None
-        out: list[Observation] = []
+        out: list[dict[str, Any]] = []
         for data in frame.to_dict(orient="records"):
             value = data.get("obs_value")
             if value is None or (isinstance(value, float) and pd.isna(value)):
@@ -97,27 +98,40 @@ class ILOSTATCollector(BaseCollector):
                 year < self.settings.year_start or year > self.settings.year_end
             ):
                 continue
+            sex = str(data.get("sex") or "")
+            classif1 = str(data.get("classif1") or "")
+            classif2 = str(data.get("classif2") or "")
+            source_note = str(data.get("source") or "")
             notes_parts = [
-                f"{k}={data.get(k)}"
-                for k in ("sex", "classif1", "classif2", "source")
-                if data.get(k) not in (None, "", "Total", "SEX_T")
+                f"{k}={v}"
+                for k, v in (
+                    ("sex", sex),
+                    ("classif1", classif1),
+                    ("classif2", classif2),
+                    ("source", source_note),
+                )
+                if v not in ("", "nan", "None")
             ]
             out.append(
-                Observation(
-                    source=self.source_id,
-                    indicator_code=str(data.get(code_col) or indicator_id),
-                    geo_code=str(data.get("ref_area") or ""),
-                    geo_name="",
-                    year=year,
-                    value=value,
-                    unit="",
-                    definition="",
-                    freq="A",
-                    obs_status=str(data.get("obs_status") or ""),
-                    notes=";".join(notes_parts),
-                    download_time=download_time,
-                    url=url,
-                )
+                {
+                    "source": self.source_id,
+                    "indicator_code": str(data.get(code_col) or indicator_id),
+                    "geo_code": str(data.get("ref_area") or ""),
+                    "geo_name": "",
+                    "year": year,
+                    "value": value,
+                    "unit": "",
+                    "definition": "",
+                    "freq": "A",
+                    "obs_status": str(data.get("obs_status") or ""),
+                    "notes": ";".join(notes_parts),
+                    "download_time": download_time,
+                    "url": url,
+                    "sex": sex,
+                    "classif1": classif1,
+                    "classif2": classif2,
+                    "ilo_source_code": source_note,
+                }
             )
         return out
 

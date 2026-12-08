@@ -160,6 +160,23 @@ PYTHONPATH=src python scripts/analyze_p0_coverage.py
 
 **Phase 1 stops here** — no website and no HEFI composite index until the next stage is confirmed.
 
+## Phase 2 — Basic dimensional metrics
+
+Locked decisions: Basic D1–D5 trial only; **no composite index**; D2 national-accounts proxy with disclaimer; D4 `H_ref=40` paid hours; D5 Gini primary. Method note: [`docs/basic-dimensions-method.md`](docs/basic-dimensions-method.md).
+
+```bash
+# Selective P0 inputs for Basic formulas (if parquet/raw missing):
+PYTHONPATH=src python scripts/run_p0_download.py \
+  --candidates config/basic_candidates.csv \
+  --oecd-queries config/basic_oecd_queries.yaml
+
+# Compute D1–D5 (auditable; no composite):
+PYTHONPATH=src python scripts/run_basic_dimensions.py
+# or: python -m hefi compute-basic
+```
+
+Commit-friendly summaries: `data/deliverables/basic_dimensions_coverage.csv`, `basic_dimensions_latest_year.csv`, `basic_dimensions_validation.json`, `data/manifests/basic_dimensions_latest.json`.
+
 ## License / attribution
 
 Respect each source’s terms (World Bank CC BY 4.0 summary, ILO CC BY 4.0 for recent databases, OECD terms, etc.). Keep `url` + `download_time` on every observation for provenance.

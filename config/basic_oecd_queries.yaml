@@ -1,0 +1,8 @@
+year_start: "2000"
+queries:
+  - label: avg_annual_wages_usd_ppp_const
+    agency: OECD.ELS.SAE
+    dataflow: DSD_EARNINGS@AV_AN_WAGE
+    version: "1.0"
+    key: .WG.USD_PPP.A.Q.MEAN._Z
+    hefi_theme: labor_purchasing_power

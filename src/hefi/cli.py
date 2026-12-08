@@ -61,6 +61,13 @@ def build_parser() -> argparse.ArgumentParser:
         "compute-basic",
         help="Compute Basic HEFI dimensional metrics (D1–D5; no composite)",
     )
+    sub.add_parser(
+        "compute-composite-trial",
+        help=(
+            "EXPERIMENTAL equal-weight composite from Basic dims "
+            "(not official ranking; requires compute-basic outputs)"
+        ),
+    )
 
     return parser
 
@@ -160,6 +167,14 @@ def main(argv: list[str] | None = None) -> int:
         summary = run_basic_dimensions(settings)
         print(json.dumps(summary, ensure_ascii=False, indent=2, default=str))
         return 0 if summary.get("validation_ok") else 1
+
+    if args.command == "compute-composite-trial":
+        from hefi.compute.composite_pipeline import run_composite_trial
+
+        summary = run_composite_trial(settings)
+        print(json.dumps(summary, ensure_ascii=False, indent=2, default=str))
+        # Trial always returns structured summary; failure is missing inputs (raises).
+        return 0
 
     parser.error(f"Unknown command: {args.command}")
     return 2

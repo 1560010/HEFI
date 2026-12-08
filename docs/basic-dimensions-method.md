@@ -1,8 +1,9 @@
 # Basic HEFI dimensional metrics — method note
 
 **Date:** 2026-12-08（Asia/Shanghai）  
-**Status:** Implemented for Phase 2 Basic trial. **No composite HEFI index. No website.**  
-**Decisions:** Locked in project `docs/phase2-decisions.md` (Basic only; D1 best-available tier; D2 NA proxy with disclaimer; D3 three panels; D4 `H_ref=40` paid hours; D5 Gini primary; within-dimension missing → NA; WDI CPI primary).
+**Status:** Implemented for Phase 2 Basic trial. **No website.** Dimensional metrics remain the audited base layer.  
+**Decisions:** Locked in project `docs/phase2-decisions.md` (Basic only; D1 best-available tier; D2 NA proxy with disclaimer; D3 three panels; D4 `H_ref=40` paid hours; D5 Gini primary; within-dimension missing → NA; WDI CPI primary).  
+**Composite:** Phase 2 default was “no composite”; a separate **experimental** equal-weight trial lives in [`composite-trial-method.md`](composite-trial-method.md) (explicitly not an official ranking).
 
 ## Scope
 

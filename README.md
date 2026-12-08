@@ -162,7 +162,7 @@ PYTHONPATH=src python scripts/analyze_p0_coverage.py
 
 ## Phase 2 — Basic dimensional metrics
 
-Locked decisions: Basic D1–D5 trial only; **no composite index**; D2 national-accounts proxy with disclaimer; D4 `H_ref=40` paid hours; D5 Gini primary. Method note: [`docs/basic-dimensions-method.md`](docs/basic-dimensions-method.md).
+Locked decisions: Basic D1–D5 first; D2 national-accounts proxy with disclaimer; D4 `H_ref=40` paid hours; D5 Gini primary. Method note: [`docs/basic-dimensions-method.md`](docs/basic-dimensions-method.md).
 
 ```bash
 # Selective P0 inputs for Basic formulas (if parquet/raw missing):
@@ -170,12 +170,23 @@ PYTHONPATH=src python scripts/run_p0_download.py \
   --candidates config/basic_candidates.csv \
   --oecd-queries config/basic_oecd_queries.yaml
 
-# Compute D1–D5 (auditable; no composite):
+# Compute D1–D5 (auditable; dimensional only):
 PYTHONPATH=src python scripts/run_basic_dimensions.py
 # or: python -m hefi compute-basic
 ```
 
 Commit-friendly summaries: `data/deliverables/basic_dimensions_coverage.csv`, `basic_dimensions_latest_year.csv`, `basic_dimensions_validation.json`, `data/manifests/basic_dimensions_latest.json`.
+
+### Experimental equal-weight composite trial (not official)
+
+User override (2026-12-08): run an **experimental** equal-weight composite from Basic dims. **Not an official ranking.** Method: [`docs/composite-trial-method.md`](docs/composite-trial-method.md).
+
+```bash
+python -m hefi compute-composite-trial
+# or: PYTHONPATH=src python scripts/run_composite_trial.py
+```
+
+Deliverables: `data/deliverables/composite_trial_*.csv` + `composite_trial_summary.json`. Full country–year parquet under `data/parquet/hefi_composite_trial/` (gitignored).
 
 ## License / attribution
 

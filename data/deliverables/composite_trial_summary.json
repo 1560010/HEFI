@@ -1,0 +1,490 @@
+{
+  "run_id": "composite-trial-2026-12-08T010722Z0000",
+  "started_at": "2026-12-08T01:07:22+00:00",
+  "finished_at": "2026-12-08T01:07:22+00:00",
+  "phase": "Phase2-Basic-experimental-composite-trial",
+  "experimental": true,
+  "official_ranking": false,
+  "label": "experimental_equal_weight_zscore_trial",
+  "composite_formula_id": "HEFI-EQ-TRIAL-Z",
+  "user_override_note": "User requested equal-weight experimental composite trial on 2026-12-08 (Asia/Shanghai), overriding Phase 2 default 'no composite'.",
+  "normalization": {
+    "method": "z-score",
+    "scope": "within calendar year across priority-ready non-aggregate countries",
+    "d1_special": "within year AND within earnings_tier (hourly/monthly/oecd_annual)",
+    "d5_orientation": "lower Gini is better → values negated before z-score",
+    "min_peers": 3,
+    "sensitivity": "min-max columns also written (*_minmax) but not used in headline"
+  },
+  "weights": {
+    "all5": "equal 1/5 when all five dimension z-scores present",
+    "available": "equal 1/n over present dims only; missing never zero-filled"
+  },
+  "missing_dimension_policy": {
+    "preferred": "hefi_all5 requires all 5 dims else NA",
+    "variant": "hefi_available reports mean of available dims with n_dims_present/missing_dims"
+  },
+  "d2_disclaimer": "国民账户代理，非家庭可支配剩余 / National-accounts proxy, not household disposable surplus",
+  "n_priority_ready": 161,
+  "headline_year": 2018,
+  "n_all5_in_headline_year": 54,
+  "n_countries_with_any_all5_year": 81,
+  "coverage_vs_161": {
+    "priority_ready": 161,
+    "headline_year_all5": 54,
+    "any_year_all5": 81
+  },
+  "top5_headline_all5": [
+    {
+      "geo_code": "VNM",
+      "geo_name": "Viet Nam",
+      "hefi_all5": 1.1186999757258744,
+      "hefi_available": 1.1186999757258744,
+      "n_dims_present": 5,
+      "missing_dims": "",
+      "proxy_dims": "D2",
+      "d1_best_value_earnings_tier": "hourly"
+    },
+    {
+      "geo_code": "NLD",
+      "geo_name": "Netherlands",
+      "hefi_all5": 0.9401420335989428,
+      "hefi_available": 0.9401420335989428,
+      "n_dims_present": 5,
+      "missing_dims": "",
+      "proxy_dims": "D2",
+      "d1_best_value_earnings_tier": "monthly"
+    },
+    {
+      "geo_code": "NOR",
+      "geo_name": "Norway",
+      "hefi_all5": 0.8149888834894095,
+      "hefi_available": 0.8149888834894095,
+      "n_dims_present": 5,
+      "missing_dims": "",
+      "proxy_dims": "D2",
+      "d1_best_value_earnings_tier": "monthly"
+    },
+    {
+      "geo_code": "DNK",
+      "geo_name": "Denmark",
+      "hefi_all5": 0.7664086004030957,
+      "hefi_available": 0.7664086004030957,
+      "n_dims_present": 5,
+      "missing_dims": "",
+      "proxy_dims": "D2",
+      "d1_best_value_earnings_tier": "monthly"
+    },
+    {
+      "geo_code": "CZE",
+      "geo_name": "Czechia",
+      "hefi_all5": 0.6091015853610234,
+      "hefi_available": 0.6091015853610234,
+      "n_dims_present": 5,
+      "missing_dims": "",
+      "proxy_dims": "D2",
+      "d1_best_value_earnings_tier": "monthly"
+    }
+  ],
+  "bottom5_headline_all5": [
+    {
+      "geo_code": "BRA",
+      "geo_name": "Brazil",
+      "hefi_all5": -0.7894322876228801,
+      "hefi_available": -0.7894322876228801,
+      "n_dims_present": 5,
+      "missing_dims": "",
+      "proxy_dims": "D2",
+      "d1_best_value_earnings_tier": "hourly"
+    },
+    {
+      "geo_code": "SLE",
+      "geo_name": "Sierra Leone",
+      "hefi_all5": -0.6465865762597126,
+      "hefi_available": -0.6465865762597126,
+      "n_dims_present": 5,
+      "missing_dims": "",
+      "proxy_dims": "D2",
+      "d1_best_value_earnings_tier": "hourly"
+    },
+    {
+      "geo_code": "COL",
+      "geo_name": "Colombia",
+      "hefi_all5": -0.616438067061582,
+      "hefi_available": -0.616438067061582,
+      "n_dims_present": 5,
+      "missing_dims": "",
+      "proxy_dims": "D2",
+      "d1_best_value_earnings_tier": "hourly"
+    },
+    {
+      "geo_code": "HND",
+      "geo_name": "Honduras",
+      "hefi_all5": -0.5984362092965053,
+      "hefi_available": -0.5984362092965053,
+      "n_dims_present": 5,
+      "missing_dims": "",
+      "proxy_dims": "D2",
+      "d1_best_value_earnings_tier": "hourly"
+    },
+    {
+      "geo_code": "MEX",
+      "geo_name": "Mexico",
+      "hefi_all5": -0.5577074460044542,
+      "hefi_available": -0.5577074460044542,
+      "n_dims_present": 5,
+      "missing_dims": "",
+      "proxy_dims": "D2",
+      "d1_best_value_earnings_tier": "hourly"
+    }
+  ],
+  "available_dims_sensitivity": {
+    "year": 2021,
+    "min_dims": 4,
+    "n_countries": 81,
+    "top5": [
+      {
+        "geo_code": "VNM",
+        "geo_name": "Viet Nam",
+        "hefi_all5": null,
+        "hefi_available": 1.5275165051782782,
+        "n_dims_present": 4,
+        "missing_dims": "D5",
+        "proxy_dims": "D2",
+        "d1_best_value_earnings_tier": "hourly"
+      },
+      {
+        "geo_code": "ARM",
+        "geo_name": "Armenia",
+        "hefi_all5": null,
+        "hefi_available": 1.5223913694831728,
+        "n_dims_present": 4,
+        "missing_dims": "D4",
+        "proxy_dims": "D2",
+        "d1_best_value_earnings_tier": "monthly"
+      },
+      {
+        "geo_code": "NLD",
+        "geo_name": "Netherlands",
+        "hefi_all5": 1.0460646799966744,
+        "hefi_available": 1.0460646799966744,
+        "n_dims_present": 5,
+        "missing_dims": "",
+        "proxy_dims": "D2",
+        "d1_best_value_earnings_tier": "monthly"
+      },
+      {
+        "geo_code": "ISL",
+        "geo_name": "Iceland",
+        "hefi_all5": null,
+        "hefi_available": 0.7975971722715036,
+        "n_dims_present": 4,
+        "missing_dims": "D5",
+        "proxy_dims": "D2",
+        "d1_best_value_earnings_tier": "oecd_annual"
+      },
+      {
+        "geo_code": "NOR",
+        "geo_name": "Norway",
+        "hefi_all5": 0.7850894078575716,
+        "hefi_available": 0.7850894078575716,
+        "n_dims_present": 5,
+        "missing_dims": "",
+        "proxy_dims": "D2",
+        "d1_best_value_earnings_tier": "monthly"
+      }
+    ],
+    "bottom5": [
+      {
+        "geo_code": "COL",
+        "geo_name": "Colombia",
+        "hefi_all5": -0.9337215539841125,
+        "hefi_available": -0.9337215539841125,
+        "n_dims_present": 5,
+        "missing_dims": "",
+        "proxy_dims": "D2",
+        "d1_best_value_earnings_tier": "hourly"
+      },
+      {
+        "geo_code": "TUR",
+        "geo_name": "Turkiye",
+        "hefi_all5": null,
+        "hefi_available": -0.9215903903662919,
+        "n_dims_present": 4,
+        "missing_dims": "D2",
+        "proxy_dims": "",
+        "d1_best_value_earnings_tier": "hourly"
+      },
+      {
+        "geo_code": "BWA",
+        "geo_name": "Botswana",
+        "hefi_all5": null,
+        "hefi_available": -0.912481647723637,
+        "n_dims_present": 4,
+        "missing_dims": "D5",
+        "proxy_dims": "D2",
+        "d1_best_value_earnings_tier": "hourly"
+      },
+      {
+        "geo_code": "AGO",
+        "geo_name": "Angola",
+        "hefi_all5": null,
+        "hefi_available": -0.8813647844212205,
+        "n_dims_present": 4,
+        "missing_dims": "D5",
+        "proxy_dims": "D2",
+        "d1_best_value_earnings_tier": "hourly"
+      },
+      {
+        "geo_code": "BRA",
+        "geo_name": "Brazil",
+        "hefi_all5": -0.8281688602028735,
+        "hefi_available": -0.8281688602028735,
+        "n_dims_present": 5,
+        "missing_dims": "",
+        "proxy_dims": "D2",
+        "d1_best_value_earnings_tier": "hourly"
+      }
+    ],
+    "note": "Mean of present z-scores only; countries with <4 dims excluded here. Do not treat as official ranking; 1–2 dim scores are especially unstable."
+  },
+  "year_coverage": [
+    {
+      "year": 2000,
+      "n_all5": 24,
+      "n_available_ge1": 160,
+      "n_available_ge3": 68,
+      "n_rows": 160
+    },
+    {
+      "year": 2001,
+      "n_all5": 14,
+      "n_available_ge1": 159,
+      "n_available_ge3": 76,
+      "n_rows": 159
+    },
+    {
+      "year": 2002,
+      "n_all5": 23,
+      "n_available_ge1": 159,
+      "n_available_ge3": 72,
+      "n_rows": 159
+    },
+    {
+      "year": 2003,
+      "n_all5": 28,
+      "n_available_ge1": 159,
+      "n_available_ge3": 75,
+      "n_rows": 159
+    },
+    {
+      "year": 2004,
+      "n_all5": 31,
+      "n_available_ge1": 159,
+      "n_available_ge3": 77,
+      "n_rows": 159
+    },
+    {
+      "year": 2005,
+      "n_all5": 34,
+      "n_available_ge1": 161,
+      "n_available_ge3": 86,
+      "n_rows": 161
+    },
+    {
+      "year": 2006,
+      "n_all5": 38,
+      "n_available_ge1": 160,
+      "n_available_ge3": 80,
+      "n_rows": 160
+    },
+    {
+      "year": 2007,
+      "n_all5": 41,
+      "n_available_ge1": 160,
+      "n_available_ge3": 84,
+      "n_rows": 160
+    },
+    {
+      "year": 2008,
+      "n_all5": 42,
+      "n_available_ge1": 160,
+      "n_available_ge3": 83,
+      "n_rows": 160
+    },
+    {
+      "year": 2009,
+      "n_all5": 42,
+      "n_available_ge1": 160,
+      "n_available_ge3": 84,
+      "n_rows": 160
+    },
+    {
+      "year": 2010,
+      "n_all5": 48,
+      "n_available_ge1": 160,
+      "n_available_ge3": 93,
+      "n_rows": 160
+    },
+    {
+      "year": 2011,
+      "n_all5": 46,
+      "n_available_ge1": 160,
+      "n_available_ge3": 93,
+      "n_rows": 160
+    },
+    {
+      "year": 2012,
+      "n_all5": 53,
+      "n_available_ge1": 160,
+      "n_available_ge3": 96,
+      "n_rows": 160
+    },
+    {
+      "year": 2013,
+      "n_all5": 48,
+      "n_available_ge1": 160,
+      "n_available_ge3": 93,
+      "n_rows": 160
+    },
+    {
+      "year": 2014,
+      "n_all5": 52,
+      "n_available_ge1": 161,
+      "n_available_ge3": 99,
+      "n_rows": 161
+    },
+    {
+      "year": 2015,
+      "n_all5": 54,
+      "n_available_ge1": 160,
+      "n_available_ge3": 102,
+      "n_rows": 160
+    },
+    {
+      "year": 2016,
+      "n_all5": 53,
+      "n_available_ge1": 160,
+      "n_available_ge3": 97,
+      "n_rows": 160
+    },
+    {
+      "year": 2017,
+      "n_all5": 52,
+      "n_available_ge1": 160,
+      "n_available_ge3": 104,
+      "n_rows": 160
+    },
+    {
+      "year": 2018,
+      "n_all5": 54,
+      "n_available_ge1": 160,
+      "n_available_ge3": 106,
+      "n_rows": 160
+    },
+    {
+      "year": 2019,
+      "n_all5": 51,
+      "n_available_ge1": 160,
+      "n_available_ge3": 111,
+      "n_rows": 161
+    },
+    {
+      "year": 2020,
+      "n_all5": 44,
+      "n_available_ge1": 161,
+      "n_available_ge3": 97,
+      "n_rows": 161
+    },
+    {
+      "year": 2021,
+      "n_all5": 50,
+      "n_available_ge1": 160,
+      "n_available_ge3": 109,
+      "n_rows": 160
+    },
+    {
+      "year": 2022,
+      "n_all5": 0,
+      "n_available_ge1": 157,
+      "n_available_ge3": 85,
+      "n_rows": 157
+    },
+    {
+      "year": 2023,
+      "n_all5": 0,
+      "n_available_ge1": 159,
+      "n_available_ge3": 81,
+      "n_rows": 159
+    },
+    {
+      "year": 2024,
+      "n_all5": 0,
+      "n_available_ge1": 156,
+      "n_available_ge3": 74,
+      "n_rows": 156
+    },
+    {
+      "year": 2025,
+      "n_all5": 0,
+      "n_available_ge1": 156,
+      "n_available_ge3": 42,
+      "n_rows": 156
+    }
+  ],
+  "formula_catalog": {
+    "HEFI-EQ-TRIAL-Z": {
+      "name": "ExperimentalEqualWeightZScoreTrial",
+      "expression": "mean(z_D1, z_D2, z_D3_emp, z_D4, z_D5_inverted) with equal weights; all5 requires 5 present else NA; available = mean of present only",
+      "level": "Basic-experimental",
+      "official": false,
+      "inputs": {
+        "D1": {
+          "name": "RealHourlyEarnings",
+          "expression": "EAR_EHRA / FP.CPI.TOTL",
+          "tier": "hourly",
+          "role": "direct",
+          "level": "Basic"
+        },
+        "D2": {
+          "name": "SurplusProxy_NA",
+          "expression": "1 - NE.CON.PRVT.PC.KD / NY.ADJ.NNTY.PC.KD",
+          "tier": "na_proxy",
+          "role": "proxy",
+          "level": "Basic",
+          "disclaimer": "国民账户代理，非家庭可支配剩余 / National-accounts proxy, not household disposable surplus"
+        },
+        "D3": {
+          "name": "EmploymentBuffer",
+          "expression": "1 - unemployment_rate/100 (ILO UNE preferred; else WDI modeled)",
+          "tier": "panel_employment",
+          "role": "direct_or_proxy",
+          "level": "Basic"
+        },
+        "D4": {
+          "name": "TimeFreedom",
+          "expression": "1 - HOW_TEMP / 40 (paid hours only)",
+          "tier": "paid_hours",
+          "role": "direct",
+          "level": "Basic"
+        },
+        "D5": {
+          "name": "Gini",
+          "expression": "SI.POV.GINI (WDI primary)",
+          "tier": "gini_primary",
+          "role": "direct",
+          "level": "Basic"
+        }
+      },
+      "d2_disclaimer": "国民账户代理，非家庭可支配剩余 / National-accounts proxy, not household disposable surplus"
+    }
+  },
+  "caveats": [
+    "EXPERIMENTAL — not an official HEFI ranking or league table.",
+    "D1 earnings tiers are not unit-comparable; D1 z uses within-tier peers only.",
+    "D2 is a national-accounts surplus proxy, not household disposable surplus.",
+    "D3 uses employment buffer only (quality/safety-net panels not fused; no DSR).",
+    "Same-year requirement means latest calendar years often lack D2/D5 jointly.",
+    "Equal weights are a trial default, not an endorsed preference scheme."
+  ]
+}

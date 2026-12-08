@@ -1,0 +1,55 @@
+{
+  "run_id": "p1-20261208T005758Z",
+  "phase": "P1",
+  "year_window": "2000-2026",
+  "started_at": "2026-12-08T00:57:58+00:00",
+  "priority_order": [
+    "wid",
+    "bis_stats",
+    "wb_pip",
+    "eurostat",
+    "un_sdg"
+  ],
+  "sources": {
+    "bis_stats": {
+      "ok": true,
+      "message": "BIS collect finished (DSR ok=True; failed=none)",
+      "stats": {
+        "per_flow": {
+          "WS_DSR": {
+            "status": "ok",
+            "observations": 1802,
+            "url": "https://stats.bis.org/api/v2/data/dataflow/BIS/WS_DSR/?format=csv",
+            "role": "debt_service"
+          },
+          "WS_CREDIT_GAP": {
+            "status": "ok",
+            "observations": 3354,
+            "url": "https://stats.bis.org/api/v2/data/dataflow/BIS/WS_CREDIT_GAP/?format=csv",
+            "role": "auxiliary_not_dsr"
+          },
+          "WS_TC": {
+            "status": "ok",
+            "observations": 14452,
+            "url": "https://stats.bis.org/api/v2/data/dataflow/BIS/WS_TC/?format=csv",
+            "role": "auxiliary_not_dsr"
+          }
+        },
+        "failed": []
+      }
+    }
+  },
+  "note": "No composite HEFI computed. Full gaps tracked in stats.",
+  "coverage_rows_total": 138,
+  "coverage_rows_p1": 4,
+  "finished_at": "2026-12-08T00:57:59+00:00",
+  "data_layout": {
+    "raw": "/agent/repos/HEFI/data/raw",
+    "cache": "/agent/repos/HEFI/data/cache",
+    "parquet": "/agent/repos/HEFI/data/parquet",
+    "staged_csv": "/agent/repos/HEFI/data/staged",
+    "duckdb": "/agent/repos/HEFI/data/duckdb/hefi.duckdb",
+    "deliverables": "/agent/repos/HEFI/data/deliverables",
+    "note": "Large raw/cache/parquet/duckdb paths are gitignored; commit metadata only."
+  }
+}

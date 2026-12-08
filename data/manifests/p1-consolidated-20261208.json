@@ -1,0 +1,225 @@
+{
+  "run_id": "p1-consolidated-20261208",
+  "phase": "P1",
+  "year_window": "2000-2026",
+  "finished_at": "2026-12-08T00:58:10+00:00",
+  "priority_order": [
+    "wid",
+    "bis_stats",
+    "wb_pip",
+    "eurostat",
+    "un_sdg"
+  ],
+  "sources": {
+    "wid": {
+      "ok": true,
+      "message": "bulk filtered",
+      "stats": {
+        "n_obs": 356885,
+        "n_geo": 262,
+        "year_min": 2000,
+        "year_max": 2025,
+        "indicators": [
+          "adiinc992j:p0p10",
+          "adiinc992j:p0p100",
+          "adiinc992j:p0p20",
+          "adiinc992j:p0p50",
+          "adiinc992j:p50p90",
+          "adiinc992j:p80p100",
+          "adiinc992j:p90p100",
+          "adiinc992j:p99.9p100",
+          "adiinc992j:p99p100",
+          "ahweal992j:p0p10",
+          "ahweal992j:p0p100",
+          "ahweal992j:p0p20",
+          "ahweal992j:p0p50",
+          "ahweal992j:p50p90",
+          "ahweal992j:p80p100",
+          "ahweal992j:p90p100",
+          "ahweal992j:p90p99",
+          "ahweal992j:p99.9p100",
+          "ahweal992j:p99p100",
+          "aptinc992j:p0p10"
+        ],
+        "n_indicators": 58,
+        "zip_bytes": 819884070,
+        "members_used": 347
+      }
+    },
+    "bis_stats": {
+      "ok": true,
+      "message": "WS_DSR + aux",
+      "stats": {
+        "WS_DSR_H": {
+          "n_obs": 1802,
+          "n_geo": 17,
+          "year_min": 2000,
+          "year_max": 2026,
+          "indicators": [
+            "WS_DSR:H"
+          ],
+          "n_indicators": 1
+        },
+        "WS_CREDIT_GAP": {
+          "n_obs": 3354,
+          "n_geo": 44,
+          "year_min": 2000,
+          "year_max": 2025,
+          "indicators": [
+            "WS_CREDIT_GAP:P"
+          ],
+          "n_indicators": 1
+        },
+        "WS_TC": {
+          "n_obs": 14452,
+          "n_geo": 48,
+          "year_min": 2000,
+          "year_max": 2025,
+          "indicators": [
+            "WS_TC:H",
+            "WS_TC:P"
+          ],
+          "n_indicators": 2
+        }
+      }
+    },
+    "wb_pip": {
+      "ok": true,
+      "message": "survey only",
+      "stats": {
+        "n_obs": 33898,
+        "n_geo": 169,
+        "year_min": 2000,
+        "year_max": 2025,
+        "indicators": [
+          "pip:decile1",
+          "pip:decile10",
+          "pip:decile2",
+          "pip:decile3",
+          "pip:decile4",
+          "pip:decile5",
+          "pip:decile6",
+          "pip:decile7",
+          "pip:decile8",
+          "pip:decile9",
+          "pip:gini",
+          "pip:headcount",
+          "pip:mean",
+          "pip:median",
+          "pip:mld",
+          "pip:polarization",
+          "pip:poverty_gap"
+        ],
+        "n_indicators": 17
+      }
+    },
+    "eurostat": {
+      "ok": true,
+      "stats": {
+        "ilc_di03": {
+          "n_obs": 4798,
+          "n_geo": 47,
+          "year_min": 2000,
+          "year_max": 2025,
+          "indicators": [
+            "ilc_di03:MEAN_EI",
+            "ilc_di03:MED_EI"
+          ],
+          "n_indicators": 2
+        },
+        "prc_hicp_aind": {
+          "n_obs": 568208,
+          "n_geo": 45,
+          "year_min": 2000,
+          "year_max": 2025,
+          "indicators": [
+            "prc_hicp_aind"
+          ],
+          "n_indicators": 1
+        }
+      }
+    },
+    "un_sdg": {
+      "ok": true,
+      "stats": {
+        "SL_DOM_TSPDCW": {
+          "n_obs": 3518,
+          "n_geo": 90,
+          "year_min": 2000,
+          "year_max": 2026,
+          "indicators": [
+            "SL_DOM_TSPDCW"
+          ],
+          "n_indicators": 1
+        },
+        "SL_DOM_TSPDDC": {
+          "n_obs": 3568,
+          "n_geo": 90,
+          "year_min": 2000,
+          "year_max": 2026,
+          "indicators": [
+            "SL_DOM_TSPDDC"
+          ],
+          "n_indicators": 1
+        },
+        "SL_DOM_TSPD": {
+          "n_obs": 3960,
+          "n_geo": 105,
+          "year_min": 2000,
+          "year_max": 2026,
+          "indicators": [
+            "SL_DOM_TSPD"
+          ],
+          "n_indicators": 1
+        }
+      }
+    }
+  },
+  "full_hefi_gaps": {
+    "necessary_cost_basket_C_nec": "still missing globally (FAOSTAT CoAHD optional food subset only)",
+    "adiinc_p0p100_geos": 260,
+    "shweal_geos": 262,
+    "dsr_household_geos": 17,
+    "adi_shweal_dsr_intersection_geos": 17,
+    "adi_shweal_dsr_intersection": [
+      "AUS",
+      "BEL",
+      "CAN",
+      "DEU",
+      "DNK",
+      "ESP",
+      "FIN",
+      "FRA",
+      "GBR",
+      "ITA",
+      "JPN",
+      "KOR",
+      "NLD",
+      "NOR",
+      "PRT",
+      "SWE",
+      "USA"
+    ],
+    "priority15_with_adi_shweal_dsr": [
+      "USA",
+      "DEU",
+      "JPN",
+      "GBR",
+      "FRA",
+      "ITA",
+      "KOR",
+      "AUS",
+      "CAN"
+    ],
+    "priority15_missing_dsr": [
+      "MEX",
+      "BRA",
+      "CHN",
+      "IND",
+      "IDN",
+      "ZAF"
+    ],
+    "note": "Intersection still lacks C_nec \u2192 Full HEFI ready countries remain 0. No composite computed."
+  },
+  "note": "No composite HEFI computed."
+}

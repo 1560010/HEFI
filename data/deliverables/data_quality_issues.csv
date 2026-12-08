@@ -7,3 +7,6 @@ q-no-hh-balance-sheet,p0,,,,high,P0 downloads lack household asset stocks and li
 q-sparse-shared-prosperity,wb_wdi,SI.SPR.PCAP.ZG,,,medium,"Shared prosperity growth series very sparse: n_obs=123, economies≈123.",documented,Expected survey sparsity; not a download failure
 q-oecd-not-global,oecd_de,DSD_EARNINGS@AV_AN_WAGE,,,medium,"OECD earnings/household flows cover members/partners only (n_geo_codes_in_P0_oecd≈58), not global.",documented,Use for high-income enrichment; not global HEFI backbone
 q-unemp-dual-source,wb_wdi|ilostat,SL.UEM.TOTL.ZS vs UNE_DEAP_SEX_AGE_RT_A,,,medium,Overlapping unemployment concepts from WDI (modeled) and ILOSTAT (by sex/age). Values/definitions may diverge.,documented,Pick one primary series per country-year with provenance
+p1-20261208T004405Z-bis-WS_DSR,bis_stats,WS_DSR,,,high,'Pandas' object has no attribute '_year',resolved,P1 BIS; fixed itertuples _year bug; rerun p1-20261208T005758Z ok
+p1-20261208T004405Z-bis-WS_CREDIT_GAP,bis_stats,WS_CREDIT_GAP,,,medium,'Pandas' object has no attribute '_year',resolved,P1 BIS; fixed itertuples _year bug; rerun p1-20261208T005758Z ok
+p1-20261208T004405Z-bis-WS_TC,bis_stats,WS_TC,,,medium,'Pandas' object has no attribute '_year',resolved,P1 BIS; fixed itertuples _year bug; rerun p1-20261208T005758Z ok
